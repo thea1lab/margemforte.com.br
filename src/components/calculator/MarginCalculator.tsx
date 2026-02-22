@@ -668,7 +668,9 @@ export const MarginCalculator = () => {
     (sum, item) => sum + costItemValue(item, parseCurrency),
     0
   );
-  const totalCostNumber = variableCostNumber + fixedPerJobNumber;
+  const productionCostNumber = variableCostNumber + fixedPerJobNumber;
+  const taxAmountNumber = result ? result.taxAmount : 0;
+  const totalCostNumber = productionCostNumber + taxAmountNumber;
 
   const minimumPriceDisplay =
     result && isFinite(result.minimumPrice)
@@ -690,7 +692,7 @@ export const MarginCalculator = () => {
     : "text-3xl sm:text-4xl md:text-5xl";
 
   const netProfitValue = result
-    ? serviceValueNumber - result.totalCost - result.taxAmount
+    ? serviceValueNumber - result.totalServiceCost
     : 0;
   const netProfitDisplay = result ? formatBRL(Math.max(0, netProfitValue)) : "";
   const netProfitTextClass = netProfitDisplay
@@ -700,7 +702,7 @@ export const MarginCalculator = () => {
   const taxAmountTextClass = taxAmountDisplay
     ? getSmallNumberSizeClasses(taxAmountDisplay)
     : "text-base md:text-lg";
-  const totalCostDisplay = result ? formatBRL(result.totalCost) : "";
+  const totalCostDisplay = result ? formatBRL(result.totalServiceCost) : "";
   const totalCostTextClass = totalCostDisplay
     ? getSmallNumberSizeClasses(totalCostDisplay)
     : "text-base md:text-lg";
@@ -1244,9 +1246,19 @@ export const MarginCalculator = () => {
                   </span>
                 </div>
               )}
+              {taxAmountNumber > 0 && (
+                <div className="space-y-0.5">
+                  <span className="text-xs text-muted-foreground">
+                    Impostos
+                  </span>
+                  <span className="text-sm font-medium block">
+                    {renderBreakable(formatBRL(taxAmountNumber))}
+                  </span>
+                </div>
+              )}
               <div className="space-y-0.5 col-span-2 md:col-span-1">
                 <span className="text-xs text-muted-foreground">
-                  Custo total
+                  Custo total do serviço
                 </span>
                 <span className="text-sm font-bold block">
                   {renderBreakable(formatBRL(totalCostNumber))}
@@ -1361,17 +1373,18 @@ export const MarginCalculator = () => {
               </div>
               <div className="text-center p-4 rounded-xl bg-secondary/20">
                 <span className="text-sm text-muted-foreground block">
-                  Custo total
+                  Custo total do serviço
                 </span>
                 <span className={`${totalCostTextClass} font-bold break-words`}>
                   {renderBreakable(totalCostDisplay)}
                 </span>
-                {result.fixedPerJob > 0 && (
-                  <span className="text-xs text-muted-foreground block">
-                    var. {formatBRL(result.variableCost)} + fixo{" "}
-                    {formatBRL(result.fixedPerJob)}
-                  </span>
-                )}
+                <span className="text-xs text-muted-foreground block">
+                  var. {formatBRL(result.variableCost)}
+                  {result.fixedPerJob > 0 &&
+                    ` + fixo ${formatBRL(result.fixedPerJob)}`}
+                  {result.taxAmount > 0 &&
+                    ` + imp. ${formatBRL(result.taxAmount)}`}
+                </span>
               </div>
               <div className="text-center p-4 rounded-xl bg-secondary/20">
                 <span className="text-sm text-muted-foreground block">
@@ -1399,13 +1412,13 @@ export const MarginCalculator = () => {
                   <div className="space-y-3 text-sm">
                     <div>
                       <p className="text-muted-foreground">
-                        1) Custo total (variável + fixo)
+                        1) Custo total do serviço (produção + impostos)
                       </p>
                       <p className="mb-1">
-                        Objetivo: somar todos os custos (sem lucro).
+                        Objetivo: somar todos os custos incluindo impostos.
                       </p>
                       <div className="overflow-x-auto">
-                        <BlockMath>{String.raw`\text{Custo total} = \text{Custos variáveis} + \text{Custo fixo por serviço}`}</BlockMath>
+                        <BlockMath>{String.raw`\text{Custo total} = \text{Custos variáveis} + \text{Custo fixo por serviço} + \text{Impostos}`}</BlockMath>
                       </div>
                       <div className="font-mono text-xs space-y-0.5">
                         {costItems.map((item) => (
@@ -1421,11 +1434,18 @@ export const MarginCalculator = () => {
                             serviços)
                           </div>
                         )}
+                        {result.taxAmount > 0 && (
+                          <div>
+                            Impostos: {formatBRL(result.taxAmount)}{" "}
+                            ({currentTaxRateNum}% de{" "}
+                            {formatBRL(serviceValueNumber)})
+                          </div>
+                        )}
                       </div>
                       <p className="font-mono mt-1">
                         Total ={" "}
                         <span className="font-bold">
-                          {formatBRL(result.totalCost)}
+                          {formatBRL(result.totalServiceCost)}
                         </span>
                       </p>
                     </div>
@@ -1442,8 +1462,8 @@ export const MarginCalculator = () => {
                       <div className="overflow-x-auto">
                         <BlockMath>
                           {currentTaxRateNum > 0
-                            ? String.raw`\text{Preço mínimo} = \dfrac{\text{Custo total}}{1 - \text{Margem} - \text{Impostos}}`
-                            : String.raw`\text{Preço mínimo} = \dfrac{\text{Custo total}}{1 - \text{Margem}}`}
+                            ? String.raw`\text{Preço mínimo} = \dfrac{\text{Custos de produção}}{1 - \text{Margem} - \text{Impostos}}`
+                            : String.raw`\text{Preço mínimo} = \dfrac{\text{Custos de produção}}{1 - \text{Margem}}`}
                         </BlockMath>
                       </div>
                       <p className="font-mono">
@@ -1467,7 +1487,7 @@ export const MarginCalculator = () => {
                         Lucro antes dos impostos, em relação ao preço.
                       </p>
                       <div className="overflow-x-auto">
-                        <BlockMath>{String.raw`\%\,\text{Margem bruta} = \dfrac{\text{Valor} - \text{Custo total}}{\text{Valor}} \times 100`}</BlockMath>
+                        <BlockMath>{String.raw`\%\,\text{Margem bruta} = \dfrac{\text{Valor} - \text{Custos de produção}}{\text{Valor}} \times 100`}</BlockMath>
                       </div>
                       <p className="font-mono">
                         ({formatBRL(serviceValueNumber)} -{" "}
@@ -1501,12 +1521,11 @@ export const MarginCalculator = () => {
                         O que sobra de fato após custos e impostos.
                       </p>
                       <div className="overflow-x-auto">
-                        <BlockMath>{String.raw`\%\,\text{Margem líq.} = \dfrac{\text{Valor} - \text{Custo total} - \text{Impostos}}{\text{Valor}} \times 100`}</BlockMath>
+                        <BlockMath>{String.raw`\%\,\text{Margem líq.} = \dfrac{\text{Valor} - \text{Custo total do serviço}}{\text{Valor}} \times 100`}</BlockMath>
                       </div>
                       <p className="font-mono">
                         ({formatBRL(serviceValueNumber)} -{" "}
-                        {formatBRL(result.totalCost)} -{" "}
-                        {formatBRL(result.taxAmount)}) /{" "}
+                        {formatBRL(result.totalServiceCost)}) /{" "}
                         {formatBRL(serviceValueNumber)} x 100 ={" "}
                         <span className="font-bold">
                           {result.netMargin.toFixed(1)}%

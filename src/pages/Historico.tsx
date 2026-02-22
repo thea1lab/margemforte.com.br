@@ -309,7 +309,7 @@ const Historico = () => {
                             {formatBRL(r.serviceValue)}
                           </TableCell>
                           <TableCell className="md:p-4 align-top break-all whitespace-normal text-right text-sm">
-                            {formatBRL(r.totalCost)}
+                            {formatBRL(r.totalCost + (r.taxAmount ?? 0))}
                           </TableCell>
                           <TableCell className="md:p-4 align-top text-right">
                             <span

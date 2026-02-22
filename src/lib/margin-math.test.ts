@@ -200,6 +200,36 @@ describe("combined tax + fixed costs (plan verification)", () => {
   });
 });
 
+// ─── totalServiceCost (production + taxes) ──────────────────────
+
+describe("totalServiceCost", () => {
+  it("equals totalCost when taxRate is 0", () => {
+    const r = calculateMargin(input({ taxRate: 0 }));
+    expect(r.totalServiceCost).toBe(r.totalCost);
+  });
+
+  it("equals totalCost + taxAmount when taxRate > 0", () => {
+    const r = calculateMargin(input({ taxRate: 5 }));
+    // totalCost = 400, taxAmount = 1000 * 5% = 50
+    expect(r.totalServiceCost).toBe(450);
+    expect(r.totalServiceCost).toBe(r.totalCost + r.taxAmount);
+  });
+
+  it("includes fixed costs and taxes in combined scenario", () => {
+    const r = calculateMargin(
+      input({
+        serviceValue: 1000,
+        variableCost: 400,
+        fixedCostMonthly: 2000,
+        jobsPerMonth: 20,
+        taxRate: 5,
+      })
+    );
+    // totalCost = 400 + 100 = 500, taxAmount = 50
+    expect(r.totalServiceCost).toBe(550);
+  });
+});
+
 // ─── Status thresholds (no desired margin) ──────────────────────
 
 describe("status thresholds (absolute, desiredMargin=0)", () => {

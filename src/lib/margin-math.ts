@@ -26,6 +26,8 @@ export interface MarginResult {
   maxDiscount: number;
   grossMargin: number;
   taxAmount: number;
+  /** Total cost including taxes: totalCost + taxAmount */
+  totalServiceCost: number;
   netMargin: number;
   status: "safe" | "warning" | "danger";
   message: string;
@@ -46,6 +48,7 @@ export function calculateMargin(input: MarginInput): MarginResult {
   const totalCost = variableCost + fixedPerJob;
   const clampedTaxRate = Math.min(100, Math.max(0, taxRate || 0));
   const taxAmount = svc * (clampedTaxRate / 100);
+  const totalServiceCost = totalCost + taxAmount;
   const clampedMargin = Math.min(100, Math.max(0, desiredMargin || 0));
 
   const denominator = 1 - clampedMargin / 100 - clampedTaxRate / 100;
@@ -94,6 +97,7 @@ export function calculateMargin(input: MarginInput): MarginResult {
     maxDiscount,
     grossMargin,
     taxAmount,
+    totalServiceCost,
     netMargin,
     status,
     message,

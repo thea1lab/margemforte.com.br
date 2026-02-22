@@ -141,7 +141,7 @@ export function exportCalculationsCSV(): string {
       `"${c.name.replace(/"/g, '""')}"`,
       `"${c.templateId}"`,
       c.serviceValue.toFixed(2),
-      c.totalCost.toFixed(2),
+      (c.totalCost + (c.taxAmount ?? 0)).toFixed(2),
       c.desiredMargin.toFixed(2),
       c.actualMargin.toFixed(2),
       (c.netMargin ?? c.actualMargin).toFixed(2),
@@ -177,7 +177,7 @@ export function exportCalculationText(id: string): string | null {
       return `  - ${item.label}: ${item.value} x ${formatBRL(item.rate)} = ${formatBRL(item.value * item.rate)}`;
     }),
     ``,
-    `Custo total: ${formatBRL(c.totalCost)}`,
+    `Custo total do serviço: ${formatBRL(c.totalCost + (c.taxAmount ?? 0))}${c.taxAmount ? ` (produção ${formatBRL(c.totalCost)} + impostos ${formatBRL(c.taxAmount)})` : ""}`,
     ...(c.fixedCostPerJob
       ? [`Custo fixo por serviço: ${formatBRL(c.fixedCostPerJob)}`]
       : []),
