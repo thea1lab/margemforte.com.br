@@ -1,6 +1,24 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
-import "katex/dist/katex.min.css";
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById("root")!;
+const app = (
+  <HelmetProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </HelmetProvider>
+);
+// Saved simulations and history depend on the current browser's local data.
+if (
+  root.hasChildNodes() &&
+  (location.pathname === "/faq" ||
+    (location.pathname === "/" &&
+      !new URLSearchParams(location.search).has("id") &&
+      !history.state?.usr?.blank))
+) {
+  hydrateRoot(root, app);
+} else createRoot(root).render(app);

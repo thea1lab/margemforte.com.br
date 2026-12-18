@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.00 5.00 389.80 92.00" role="img" aria-label="a1 lab" fill="#132e26" fill-rule="evenodd">
+  <path d="M0 74 35 9H58L26 74 36 93H10Z M34 72 50 46 59 65 44 91Z"/>
+  <path fill="#f9811c" d="M63 9 95 75 86 93H74L52 31Z"/>
+  <g transform="translate(110.12 14.3) scale(0.9916666666666666)">
+    <path d="M41 27V19H57V72H41V64Q36 73 24 73C9 73 0 64 0 46C0 27 9 18 24 18Q36 18 41 27ZM16 46Q16 59 29 59T42 46Q42 32 29 32T16 46Z"/>
+    <path transform="translate(11.54 -14) scale(0.86 1)" d="M61 29 80 17Q84 14 90 14H104V86H85V36L68 46Z"/>
+    <path transform="translate(122.98 0)" d="M0 0H16V50Q16 59 24 59H27V72H20Q0 72 0 52Z"/>
+    <path transform="translate(153.98 0)" d="M41 27V19H57V72H41V64Q36 73 24 73C9 73 0 64 0 46C0 27 9 18 24 18Q36 18 41 27ZM16 46Q16 59 29 59T42 46Q42 32 29 32T16 46Z"/>
+    <path transform="translate(218.98 0)" d="M16 0V27Q21 18 33 18C48 18 57 27 57 46C57 64 48 73 33 73Q21 73 16 64V72H0V0ZM41 46Q41 59 28 59T15 46Q15 32 28 32T41 46Z"/>
+  </g>
+</svg>

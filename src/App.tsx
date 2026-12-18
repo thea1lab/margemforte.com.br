@@ -1,28 +1,37 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { PageMetadata } from "./components/PageMetadata";
+import { Toaster } from "sonner";
+import { useEffect } from "react";
+import { Header } from "./components/layout/Header";
+import { Footer } from "./components/layout/Footer";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import FAQ from "./pages/FAQ";
 import Historico from "./pages/Historico";
 
-const App = () => (
-  <HelmetProvider>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
+export default function App() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target.scrollIntoView();
+    } else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return (
+    <>
+      <PageMetadata />
+      <Header />
+      <main className="wrap">
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/historico" element={<Historico />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </HelmetProvider>
-);
-
-export default App;
+      </main>
+      <Footer />
+      <Toaster position="bottom-center" />
+    </>
+  );
+}

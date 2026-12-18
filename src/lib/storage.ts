@@ -28,6 +28,8 @@ export interface SavedCalculation {
   updatedAt: string;
   // New optional fields (backward-compatible)
   taxRate?: number;
+  dasMonthly?: number;
+  comparePrice?: number;
   taxRegime?: string;
   fixedCostMonthly?: number;
   jobsPerMonth?: number;
@@ -118,6 +120,40 @@ export function importCalculations(json: string): number {
   const incoming: SavedCalculation[] = JSON.parse(json);
   if (!Array.isArray(incoming))
     throw new Error("Formato inválido: esperava uma lista de simulações.");
+  if (
+    incoming.some(
+      (c) =>
+        !c ||
+        typeof c.id !== "string" ||
+        typeof c.name !== "string" ||
+        typeof c.templateId !== "string" ||
+        (typeof c.taxRegime !== "undefined" &&
+          typeof c.taxRegime !== "string") ||
+        ![c.serviceValue, c.totalCost, c.desiredMargin, c.actualMargin].every(
+          Number.isFinite
+        ) ||
+        ![
+          c.taxRate,
+          c.fixedCostMonthly,
+          c.taxAmount,
+          c.netMargin,
+          c.fixedCostPerJob,
+          c.dasMonthly,
+          c.comparePrice,
+          c.jobsPerMonth,
+        ].every((n) => n == null || Number.isFinite(n)) ||
+        !Array.isArray(c.costItems) ||
+        c.costItems.some(
+          (item) =>
+            !item ||
+            typeof item.label !== "string" ||
+            !["currency", "quantity_price", "hours_rate"].includes(item.type) ||
+            !Number.isFinite(item.value) ||
+            (item.type !== "currency" && !Number.isFinite(item.rate))
+        )
+    )
+  )
+    throw new Error("Dados de simulação inválidos.");
   const existing = readAll();
   const existingIds = new Set(existing.map((c) => c.id));
   const newItems = incoming.filter((c) => c.id && !existingIds.has(c.id));
@@ -135,7 +171,7 @@ export function exportCalculationsCSV(): string {
   const all = readAll();
   if (all.length === 0) return "";
   const header =
-    "Nome,Template,Valor do Serviço,Custo Total,Margem Desejada,Margem Bruta,Margem Líquida,Impostos (%),Impostos (R$),Custo Fixo/Serviço,Preço Mínimo,Desconto Máximo,Criado em";
+    "Nome,Template,Valor do Serviço,Custo Total,Margem Desejada,Margem Bruta,Margem Líquida,Impostos (%),Impostos (R$),Custo Fixo/Serviço,Preço Sugerido,Desconto Máximo,Criado em,DAS Mensal,Serviços por mês";
   const rows = all.map((c) =>
     [
       `"${c.name.replace(/"/g, '""')}"`,
@@ -148,9 +184,13 @@ export function exportCalculationsCSV(): string {
       (c.taxRate ?? 0).toFixed(2),
       (c.taxAmount ?? 0).toFixed(2),
       (c.fixedCostPerJob ?? 0).toFixed(2),
-      isFinite(c.minimumPrice) ? c.minimumPrice.toFixed(2) : "indefinido",
-      isFinite(c.maxDiscount) ? c.maxDiscount.toFixed(2) : "indefinido",
+      Number.isFinite(c.minimumPrice)
+        ? c.minimumPrice.toFixed(2)
+        : "indefinido",
+      Number.isFinite(c.maxDiscount) ? c.maxDiscount.toFixed(2) : "indefinido",
       c.createdAt,
+      (c.dasMonthly ?? 0).toFixed(2),
+      c.jobsPerMonth ?? "",
     ].join(",")
   );
   return [header, ...rows].join("\n");
@@ -167,6 +207,9 @@ export function exportCalculationText(id: string): string | null {
   const lines = [
     `Simulação: ${c.name}`,
     `Modelo: ${c.templateId}`,
+    ...(c.taxRegime === "mei" && c.dasMonthly === undefined
+      ? ["Simulação antiga. Revise o DAS antes de usar estes valores."]
+      : []),
     ``,
     `Itens de custo:`,
     ...c.costItems.map((item) => {
@@ -182,14 +225,19 @@ export function exportCalculationText(id: string): string | null {
       ? [`Custo fixo por serviço: ${formatBRL(c.fixedCostPerJob)}`]
       : []),
     `Valor do serviço: ${formatBRL(c.serviceValue)}`,
-    `Margem desejada: ${c.desiredMargin.toFixed(1)}%`,
+    `Margem desejada: ${c.desiredMargin.toFixed(2)}%`,
     `Margem bruta: ${c.actualMargin.toFixed(2)}%`,
+    ...(c.dasMonthly
+      ? [
+          `DAS mensal: ${formatBRL(c.dasMonthly)} (por serviço: ${formatBRL(c.taxAmount)})`,
+        ]
+      : []),
     ...(c.taxRate
-      ? [`Impostos: ${c.taxRate.toFixed(1)}% (${formatBRL(c.taxAmount ?? 0)})`]
+      ? [`Impostos: ${c.taxRate.toFixed(2)}% (${formatBRL(c.taxAmount ?? 0)})`]
       : []),
     `Margem líquida: ${(c.netMargin ?? c.actualMargin).toFixed(2)}%`,
-    `Preço mínimo: ${isFinite(c.minimumPrice) ? formatBRL(c.minimumPrice) : "indefinido"}`,
-    `Desconto máximo: ${isFinite(c.maxDiscount) ? c.maxDiscount.toFixed(2) + "%" : "indefinido"}`,
+    `Preço sugerido: ${Number.isFinite(c.minimumPrice) ? formatBRL(c.minimumPrice) : "indefinido"}`,
+    `Desconto máximo: ${Number.isFinite(c.maxDiscount) ? c.maxDiscount.toFixed(2) + "%" : "indefinido"}`,
     ``,
     `Criado em: ${new Date(c.createdAt).toLocaleString("pt-BR")}`,
   ];

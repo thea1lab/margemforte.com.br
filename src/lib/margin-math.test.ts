@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { calculateMargin, type MarginInput } from "./margin-math";
+import {
+  quote,
+  parseBR,
+  calculateMargin,
+  type MarginInput,
+} from "./margin-math";
 
 /** Helper: build a full input with sensible defaults, overriding as needed */
 function input(overrides: Partial<MarginInput> = {}): MarginInput {
@@ -81,7 +86,7 @@ describe("tax calculations", () => {
     expect(round(r.minimumPrice)).toBe(615.38);
   });
 
-  it("MEI tax rate (5%)", () => {
+  it("Custom tax rate (5%)", () => {
     const r = calculateMargin(
       input({ taxRate: 5, serviceValue: 1000, variableCost: 500 })
     );
@@ -174,7 +179,7 @@ describe("fixed cost calculations", () => {
 
 describe("combined tax + fixed costs (plan verification)", () => {
   it("matches the plan verification example exactly", () => {
-    // Plan: Serviço R$1.000, custos R$400, margem 30%, imposto MEI 5%,
+    // Plan: Serviço R$1.000, custos R$400, margem 30%, imposto personalizado 5%,
     //        custos fixos R$2.000/mês, 20 serviços/mês
     const r = calculateMargin(
       input({
@@ -509,5 +514,68 @@ describe("gross vs net margin relationship", () => {
     const r = calculateMargin(input({ taxRate: 10, serviceValue: 1000 }));
     // gross - net should equal taxRate when denominator is serviceValue
     expect(round(r.grossMargin - r.netMargin)).toBe(10);
+  });
+});
+
+describe("service quotes", () => {
+  const service = { ...input(), serviceValue: 0, das: 0, taxRate: 6 };
+  it("calculates without a sale price and separates tax", () => {
+    expect(quote(service)).toMatchObject({
+      price: 625,
+      tax: 37.5,
+      monthlyTax: 375,
+      profit: 187.5,
+    });
+  });
+  it("allocates the MEI bill independent of sale price", () => {
+    const mei = {
+      ...service,
+      taxRate: 0,
+      das: 86.05,
+      jobsPerMonth: 5,
+      fixedCostMonthly: 100,
+    };
+    for (const price of [100, 200])
+      expect(quote({ ...mei, serviceValue: price })).toMatchObject({
+        tax: 17.21,
+        monthlyTax: 86.05,
+        currentTax: 17.21,
+        fixed: 20,
+        price: 624.59,
+      });
+  });
+  it("rounds prices upward and discounts down", () => {
+    expect(
+      quote({ ...service, variableCost: 100, taxRate: 0, serviceValue: 200 })
+    ).toMatchObject({
+      price: 142.86,
+      discount: 28.57,
+      currentProfit: 100,
+      currentMargin: 50,
+    });
+  });
+  it("handles loss, zero margin and no taxes", () => {
+    expect(
+      quote({ ...service, desiredMargin: 0, taxRate: 0, serviceValue: 300 })
+    ).toMatchObject({ price: 400, currentProfit: -100, discount: 0 });
+  });
+  it("rejects invalid assumptions", () => {
+    for (const changes of [
+      { desiredMargin: 94 },
+      { jobsPerMonth: 0 },
+      { jobsPerMonth: 1.5 },
+      { das: -1 },
+      { taxRate: NaN },
+      { variableCost: 0 },
+    ]) {
+      expect(quote({ ...service, ...changes }).error).toBeTruthy();
+    }
+  });
+  it("reads Brazilian currency and rejects invalid numbers", () => {
+    expect(parseBR("R$ 1.234,56")).toBe(1234.56);
+    expect(parseBR("12.5")).toBe(12.5);
+    expect(parseBR("1.000")).toBe(1000);
+    for (const value of ["-1", "12,345", "1abc", "1..2"])
+      expect(parseBR(value)).toBeNaN();
   });
 });

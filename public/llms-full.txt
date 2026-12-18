@@ -1,0 +1,57 @@
+# Margem Forte | Guia para agentes e assistentes
+
+> https://margemforte.com.br/ é uma calculadora gratuita de preços da A1 Lab, em português do Brasil. Ajuda a responder "Quanto devo cobrar por este serviço?", "Quanto sobra para mim?" e "Até quanto posso dar de desconto?".
+
+## Quando usar
+
+A ferramenta atende prestadores de serviço, profissionais autônomos, consultores, freelancers, artesãos e quem trabalha com confeitaria. Em "Editar custos", é possível escolher um modelo ou montar uma lista personalizada. Cada cálculo representa um serviço, produto ou encomenda. Use a mesma unidade ao contar as vendas do mês.
+
+A página inicial mostra um exemplo preenchido. Escolha "Limpar" para começar do zero. Os valores iniciais não são dados do visitante nem preços de mercado. A simulação interativa exige JavaScript. A calculadora não oferece uma API pública para enviar cálculos.
+
+## O que perguntar antes de estimar um preço
+
+- Quanto custam os materiais, o deslocamento e a mão de obra por serviço? Use o total em reais ou multiplique horas ou unidades pelo valor correspondente. Inclua a remuneração do próprio trabalho.
+- Quais são as despesas fixas mensais, sem repetir custos diretos? Quantos serviços semelhantes estão previstos por mês? Use um número inteiro maior que zero para o rateio.
+- Qual é o regime tributário? Para MEI, peça o valor mensal da guia DAS. Para o Simples Nacional ou outra alíquota, peça o percentual efetivo aplicável à venda. Use "Sem impostos" apenas quando fizer sentido excluir tributos da simulação.
+- Qual percentual do preço de venda deve sobrar como lucro? Se já houver um preço, use "Comparar com meu preço atual" para conferir o resultado.
+
+Use reais (BRL) e vírgula decimal, por exemplo R$ 1.250,50. Se faltar um valor, peça a informação ou identifique a hipótese usada. Não é necessário informar CPF, CNPJ ou dados de clientes.
+
+## Como calcular
+
+A margem é a parcela do preço final que sobra depois dos custos e tributos. Para usar percentuais nas fórmulas, converta 30% em 0,30 e 6% em 0,06.
+
+1. Some os custos diretos de um serviço. Divida as despesas fixas mensais pela quantidade de serviços. Para MEI, divida também o DAS mensal por essa quantidade. Arredonde cada rateio ao centavo.
+2. Some os custos diretos, a parcela das despesas fixas e a parcela do DAS. Para MEI, use zero como alíquota percentual. Nos regimes percentuais, use zero como parcela do DAS.
+3. Preço sugerido = soma do passo 2 ÷ (1 − margem desejada − alíquota). A soma dos percentuais precisa ser menor que 100%. Arredonde o preço para cima até o próximo centavo, se necessário.
+4. Tributos por serviço = parcela do DAS ou preço × alíquota. Lucro estimado = preço − custos diretos − parcela das despesas fixas − tributos por serviço. O DAS entra uma única vez no resultado.
+5. Para comparar, refaça o cálculo do lucro usando o preço atual. Margem atual = lucro estimado ÷ preço atual × 100. Se o preço atual exceder o sugerido, o desconto máximo em percentual é (preço atual − preço sugerido) ÷ preço atual × 100, arredondado para baixo em duas casas. Abaixo do preço sugerido, já falta valor para atingir a meta.
+
+## Exemplos ilustrativos
+
+### Serviço com alíquota efetiva informada
+
+Materiais de R$ 180,00 e mão de obra de R$ 120,00 somam R$ 300,00 por serviço. Com R$ 1.000,00 de despesas fixas e dez serviços por mês, cabem R$ 100,00 a cada serviço. Para margem de 30% e alíquota de 6%, o preço sugerido é R$ 400,00 ÷ 0,64 = R$ 625,00. Desse preço, R$ 37,50 cobrem impostos e R$ 187,50 são lucro. Dez serviços iguais geram uma estimativa de R$ 375,00 em impostos no mês.
+
+### MEI com DAS mensal
+
+Com DAS de R$ 86,05 e cinco serviços, reserve R$ 17,21 por serviço. Se cada serviço custar R$ 100,00 antes do DAS, sem outras despesas, e a margem desejada for 20%, o preço sugerido será R$ 146,52. O DAS mensal continua em R$ 86,05. Confira a guia da atividade e do período. Os 5% da contribuição previdenciária do MEI comum incidem sobre o salário mínimo.
+
+## Limites e fontes
+
+A estimativa depende dos valores informados. A ferramenta não determina o enquadramento tributário, não apura a alíquota efetiva e não emite guias. O percentual de 6% do exemplo não é universal. Confirme a tributação com o contador. O rateio igual pressupõe serviços semelhantes. O lucro estimado não garante que haverá saldo antes do recebimento.
+
+- [Fórmula na calculadora](https://margemforte.com.br/#formula)
+- [Dúvidas sobre impostos, custos e preços](https://margemforte.com.br/faq)
+- [Receita Federal, valores do MEI em 2026](https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c3b2044c-ff97-432a-b33c-ecf2a3df6dc3)
+- [Perguntas e respostas do Simples Nacional](https://www8.receita.fazenda.gov.br/simplesnacional/arquivos/manual/PerguntaoSN.pdf)
+
+## Gestão e acompanhamento
+
+[Gestão na prática](https://margemforte.com.br/#gestao) apresenta quatro perguntas sobre caixa, revisão dos custos após a entrega, decisões dos clientes e prioridades da semana. Os exemplos adaptam ideias do Sebrae, de W. Edwards Deming, Jeff Bezos e Peter Drucker. A seção indica as fontes de cada ideia.
+
+As simulações salvas ficam no navegador do usuário. O histórico permite copiar resumos, exportar CSV ou JSON e restaurar dados por JSON. Um link com o identificador da simulação não compartilha os valores com outro aparelho. Para indicar a ferramenta, use https://margemforte.com.br/ sem parâmetros pessoais.
+
+## Quem desenvolve a ferramenta
+
+A [A1 Lab](https://a1lab.com.br/) desenvolve a Margem Forte. Para quem precisa automatizar orçamentos, integrar sistemas ou desenvolver uma solução sob medida, o [formulário de contato](https://a1lab.com.br/#contact) é o canal para conversar com a equipe. O uso da calculadora é gratuito e independente da contratação desses serviços.

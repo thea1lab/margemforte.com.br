@@ -103,3 +103,82 @@ export function calculateMargin(input: MarginInput): MarginResult {
     message,
   };
 }
+
+export function parseBR(value: string): number {
+  const clean = value.trim().replace(/^R\$\s*/, "");
+  if (!clean) return 0;
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(clean))
+    return Number(clean.replace(/\./g, "").replace(",", "."));
+  return /^\d+(?:[.,]\d{0,2})?$/.test(clean)
+    ? Number(clean.replace(",", "."))
+    : NaN;
+}
+
+const cents = (n: number) => Math.round((n + Number.EPSILON) * 100);
+// Allocate monthly expenses once per job. Round the quote up to preserve the target.
+export function quote({
+  variableCost,
+  fixedCostMonthly,
+  jobsPerMonth,
+  desiredMargin,
+  taxRate,
+  das,
+  serviceValue,
+}: MarginInput & { das: number }) {
+  const inputs = [
+    variableCost,
+    fixedCostMonthly,
+    jobsPerMonth,
+    desiredMargin,
+    taxRate,
+    das,
+    serviceValue,
+  ];
+  if (inputs.some((v) => !Number.isFinite(v) || v < 0 || v > 999999999))
+    return {
+      error:
+        "Confira os valores. Use números positivos com até duas casas decimais.",
+    } as const;
+  if (!Number.isInteger(jobsPerMonth) || jobsPerMonth < 1)
+    return {
+      error: "Informe pelo menos um serviço por mês, em número inteiro.",
+    } as const;
+  const rate = cents(taxRate),
+    margin = cents(desiredMargin);
+  const available = 10000 - rate - margin;
+  if (available <= 0)
+    return {
+      error: "A soma da margem e dos impostos precisa ficar abaixo de 100%.",
+    } as const;
+  const fixed = Math.round(cents(fixedCostMonthly) / jobsPerMonth);
+  const allocated = Math.round(cents(das) / jobsPerMonth);
+  const direct = cents(variableCost);
+  const base = direct + fixed + allocated;
+  if (!base)
+    return {
+      error: "Informe os custos para calcular o preço sugerido.",
+    } as const;
+  const suggested = Math.ceil((base * 10000) / available);
+  const tax = allocated + Math.round((suggested * rate) / 10000);
+  const profit = suggested - direct - fixed - tax;
+  const current = cents(serviceValue);
+  const currentTax = allocated + Math.round((current * rate) / 10000);
+  const currentProfit = current - direct - fixed - currentTax;
+  return {
+    error: null,
+    price: suggested / 100,
+    monthlyTax:
+      das + Math.round((suggested * jobsPerMonth * rate) / 10000) / 100,
+    fixed: fixed / 100,
+    direct: direct / 100,
+    tax: tax / 100,
+    profit: profit / 100,
+    currentProfit: currentProfit / 100,
+    currentTax: currentTax / 100,
+    currentMargin: current ? (currentProfit / current) * 100 : 0,
+    discount:
+      current > suggested
+        ? Math.floor(((current - suggested) * 10000) / current) / 100
+        : 0,
+  } as const;
+}
