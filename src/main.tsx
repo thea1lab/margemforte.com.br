@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { tools } from "./lib/tools";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -15,7 +16,8 @@ const app = (
 // Saved simulations and history depend on the current browser's local data.
 if (
   root.hasChildNodes() &&
-  (location.pathname === "/faq" ||
+  (tools.some((tool) => tool.path === location.pathname) ||
+    location.pathname === "/faq" ||
     (location.pathname === "/" &&
       !new URLSearchParams(location.search).has("id") &&
       !history.state?.usr?.blank))

@@ -4,6 +4,8 @@ import { Toaster } from "sonner";
 import { useEffect } from "react";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
+import ToolPage from "./pages/ToolPage";
+import { tools } from "./lib/tools";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import FAQ from "./pages/FAQ";
@@ -25,6 +27,13 @@ export default function App() {
       <main className="wrap">
         <Routes>
           <Route path="/" element={<Index />} />
+          {tools.map((tool) => (
+            <Route
+              key={tool.path}
+              path={tool.path}
+              element={<ToolPage key={tool.path} tool={tool} />}
+            />
+          ))}
           <Route path="/faq" element={<FAQ />} />
           <Route path="/historico" element={<Historico />} />
           <Route path="*" element={<NotFound />} />

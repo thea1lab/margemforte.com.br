@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "vite";
 
 const server = await createServer({
@@ -9,9 +9,12 @@ const server = await createServer({
 });
 try {
   const { render } = await server.ssrLoadModule("/src/prerender.tsx");
+  const { tools } = await server.ssrLoadModule("/src/lib/tools.ts");
+  await mkdir("dist/calculadora", { recursive: true });
   const template = await readFile("dist/index.html", "utf8");
   for (const [route, file] of Object.entries({
     "/": "index",
+    ...Object.fromEntries(tools.map(({ path }) => [path, path.slice(1)])),
     "/faq": "faq",
     "/historico": "historico",
     "/404": "404",

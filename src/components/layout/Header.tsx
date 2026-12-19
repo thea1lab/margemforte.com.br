@@ -36,9 +36,9 @@ export function Header() {
           <Link to="/">Margem Forte</Link>
         </div>
         <nav aria-label="Menu principal">
-          <NavLink to="/">
+          <NavLink to="/#calculadoras">
             <Calculator />
-            Calculadora
+            Calculadoras
           </NavLink>
           <NavLink to="/historico">
             <History />

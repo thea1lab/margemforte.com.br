@@ -17,6 +17,14 @@
 - [Perguntas frequentes](https://margemforte.com.br/faq). Entenda o DAS do MEI, a alíquota efetiva do Simples Nacional, o valor da hora e a diferença entre margem e acréscimo.
 - [Gestão na prática](https://margemforte.com.br/#gestao). Planeje o caixa, compare os gastos previstos com os reais e entenda o que pesa na decisão do cliente.
 
+## Calculadoras específicas
+
+- [Preço de venda para MEI](https://margemforte.com.br/calculadora/preco-de-venda-mei). Divida o DAS e as despesas do mês entre as vendas e estime o lucro de cada uma.
+- [Valor da hora freelancer](https://margemforte.com.br/calculadora/valor-hora-freelancer). Converta a meta de renda mensal em um valor por hora faturável e em um orçamento por projeto.
+- [Preço de brigadeiro](https://margemforte.com.br/calculadora/preco-de-brigadeiro). Calcule o custo da receita, o preço por doce e o valor do cento usando o rendimento real.
+- [Markup](https://margemforte.com.br/calculadora/markup). Calcule o multiplicador e o acréscimo sobre o custo para atingir a margem desejada.
+- [Desconto máximo](https://margemforte.com.br/calculadora/desconto-maximo). Compare o desconto solicitado com o limite que preserva a margem mínima.
+
 ## Exemplo de orçamento
 
 Se um serviço custa R$ 400,00 já com a parcela das despesas fixas, uma margem de 30% e uma alíquota de 6% levam a um preço de R$ 625,00. Desse valor, R$ 37,50 vão para impostos e R$ 187,50 ficam como lucro. A alíquota é ilustrativa. Use a da atividade e do período em questão.

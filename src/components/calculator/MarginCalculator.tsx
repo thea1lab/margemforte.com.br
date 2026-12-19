@@ -25,14 +25,12 @@ import {
 } from "@/lib/storage";
 import { templates, getTemplate } from "@/lib/templates";
 import { maxMargin, parseBR, quote } from "@/lib/margin-math";
+import { decimal } from "@/lib/tools";
+import { Field } from "./Field";
+import { ToolLinks } from "./ToolLinks";
 import { ManagementGuide } from "./ManagementGuide";
 import { Contact, Logo } from "../layout/Header";
 
-const decimal = (n: number) =>
-  n.toLocaleString("pt-BR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
 const money = (n: number) => "R$ " + decimal(n);
 const text = (n: number) => String(n).replace(".", ",");
 const taxes = {
@@ -86,52 +84,6 @@ function initial(saved?: SavedCalculation, example = false) {
   };
 }
 
-type FieldProps = {
-  label: string;
-  value: string;
-  onChange: (s: string) => void;
-  unit?: string;
-  placeholder?: string;
-  integer?: boolean;
-};
-function Field({
-  label,
-  value,
-  onChange,
-  unit = "R$",
-  placeholder = "0,00",
-  integer = false,
-}: FieldProps) {
-  const valid =
-    Number.isFinite(parseBR(value)) && (!integer || /^\d*$/.test(value));
-  return (
-    <label className="field">
-      {label}
-      <span className={"control " + (!valid ? "invalid" : "")}>
-        {unit === "R$" && <span>R$</span>}
-        <input
-          aria-label={label}
-          inputMode={integer ? "numeric" : "decimal"}
-          placeholder={placeholder}
-          value={value}
-          aria-invalid={!valid}
-          onFocus={(e) => e.target.select()}
-          onChange={(e) => onChange(e.target.value)}
-          onBlur={() => {
-            if (
-              value &&
-              valid &&
-              unit === "R$" &&
-              value !== decimal(parseBR(value))
-            )
-              onChange(decimal(parseBR(value)));
-          }}
-        />
-        {unit !== "R$" && unit && <span>{unit}</span>}
-      </span>
-    </label>
-  );
-}
 function Select({
   label,
   value,
@@ -736,6 +688,7 @@ export function MarginCalculator({ id }: { id: string | null }) {
           Suas simulações ficam neste navegador.
         </span>
       </div>
+      <ToolLinks />
       <ManagementGuide
         example={
           !error && result.direct > 0

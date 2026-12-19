@@ -8,6 +8,16 @@ A ferramenta atende prestadores de serviço, profissionais autônomos, consultor
 
 A página inicial mostra um exemplo preenchido. Escolha "Limpar exemplo" para começar do zero. Os valores iniciais não são dados do visitante nem preços de mercado. A simulação interativa exige JavaScript. A calculadora não oferece uma API pública para enviar cálculos.
 
+## Calculadoras específicas
+
+- [Preço de venda para MEI](https://margemforte.com.br/calculadora/preco-de-venda-mei). Divida o DAS e as despesas do mês entre as vendas e estime o lucro de cada uma.
+- [Valor da hora freelancer](https://margemforte.com.br/calculadora/valor-hora-freelancer). Converta a meta de renda mensal em um valor por hora faturável e em um orçamento por projeto.
+- [Preço de brigadeiro](https://margemforte.com.br/calculadora/preco-de-brigadeiro). Calcule o custo da receita, o preço por doce e o valor do cento usando o rendimento real.
+- [Markup](https://margemforte.com.br/calculadora/markup). Calcule o multiplicador e o acréscimo sobre o custo para atingir a margem desejada.
+- [Desconto máximo](https://margemforte.com.br/calculadora/desconto-maximo). Compare o desconto solicitado com o limite que preserva a margem mínima.
+
+Nas páginas específicas, altere os valores do exemplo ou use "Limpar". Para salvar simulações e exportar o histórico, use a [calculadora principal](https://margemforte.com.br/).
+
 ## Qual modelo escolher
 
 Em "Editar custos", abra "Usar modelo de custos". A troca substitui os itens preenchidos. Salve a simulação antes de trocar se quiser voltar a ela.

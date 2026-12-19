@@ -1,3 +1,4 @@
+import { tools } from "@/lib/tools";
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 
@@ -31,7 +32,10 @@ const website = {
 };
 export function PageMetadata() {
   const { pathname } = useLocation();
-  const page = pages[pathname as keyof typeof pages];
+  const tool = tools.find((t) => t.path === pathname);
+  const page = tool
+    ? { title: tool.title + " | Margem Forte", description: tool.description }
+    : pages[pathname as keyof typeof pages];
   if (!page)
     return (
       <Helmet>
@@ -50,21 +54,23 @@ export function PageMetadata() {
     description: page.description,
     inLanguage: "pt-BR",
     publisher,
-    ...(pathname === "/"
+    ...(pathname === "/" || tool
       ? {
           "@type": "WebApplication",
-          name: "Margem Forte",
+          name: tool?.title ?? "Margem Forte",
           applicationCategory: "BusinessApplication",
           operatingSystem: "Any",
           isAccessibleForFree: true,
           offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
-          featureList: [
-            "Preço sugerido por serviço",
-            "Rateio do DAS mensal do MEI",
-            "Estimativa de impostos e lucro",
-            "Desconto máximo",
-            "Histórico local e exportação CSV e JSON",
-          ],
+          featureList: tool
+            ? tool.fields.map((field) => field[1])
+            : [
+                "Preço sugerido por serviço",
+                "Rateio do DAS mensal do MEI",
+                "Estimativa de impostos e lucro",
+                "Desconto máximo",
+                "Histórico local e exportação CSV e JSON",
+              ],
         }
       : {
           "@type": "WebPage",
