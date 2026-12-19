@@ -9,8 +9,8 @@ export default function Index() {
         <div>
           <h1>Quanto cobrar pelo seu serviço?</h1>
           <p>
-            Calcule o preço de venda com seus custos, impostos e a margem de
-            lucro que você quer.
+            Use a calculadora de margem de lucro para definir o preço de venda
+            com custos e impostos.
           </p>
         </div>
         <img alt="" src="/growth.svg" width="298" height="148" />

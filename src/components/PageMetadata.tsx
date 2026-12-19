@@ -4,12 +4,12 @@ import { useLocation } from "react-router-dom";
 const base = "https://margemforte.com.br";
 const pages = {
   "/": {
-    title: "Margem Forte | Calculadora de preço de serviço e lucro",
+    title: "Calculadora de margem de lucro e preço de venda | Margem Forte",
     description:
-      "Descubra quanto cobrar pelo seu serviço. Calcule custos, impostos, lucro e desconto máximo com a calculadora gratuita da A1 Lab.",
+      "Calcule quanto cobrar por um serviço ou produto. Inclua mão de obra, custos fixos e impostos para ver seu lucro e o desconto máximo. Grátis, sem cadastro.",
   },
   "/faq": {
-    title: "Dúvidas sobre preços e impostos | Margem Forte",
+    title: "Como calcular o preço de um serviço e os impostos | Margem Forte",
     description:
       "Entenda o DAS do MEI, a alíquota do Simples Nacional, o valor da hora e a diferença entre margem e acréscimo.",
   },
@@ -18,7 +18,16 @@ const publisher = {
   "@type": "Organization",
   name: "A1 Lab",
   url: "https://a1lab.com.br/",
+  sameAs: "https://thea1lab.com/",
   logo: base + "/brand/logo-21-09.svg",
+};
+const website = {
+  "@type": "WebSite",
+  "@id": base + "/#website",
+  name: "Margem Forte",
+  url: base + "/",
+  inLanguage: "pt-BR",
+  publisher,
 };
 export function PageMetadata() {
   const { pathname } = useLocation();
@@ -37,6 +46,7 @@ export function PageMetadata() {
   const data = {
     "@context": "https://schema.org",
     url,
+    isPartOf: website,
     description: page.description,
     inLanguage: "pt-BR",
     publisher,
@@ -59,11 +69,6 @@ export function PageMetadata() {
       : {
           "@type": "WebPage",
           name: page.title,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "Margem Forte",
-            url: base + "/",
-          },
         }),
   };
   return (
@@ -71,6 +76,8 @@ export function PageMetadata() {
       <title>{page.title}</title>
       <link rel="canonical" href={url} />
       <meta name="description" content={page.description} />
+      <meta property="og:site_name" content="Margem Forte" />
+      <meta property="og:type" content="website" />
       <meta property="og:title" content={page.title} />
       <meta property="og:description" content={page.description} />
       <meta property="og:url" content={url} />

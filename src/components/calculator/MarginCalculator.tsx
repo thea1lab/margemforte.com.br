@@ -515,7 +515,7 @@ export function MarginCalculator({ id }: { id: string | null }) {
                     (rate === 6 ? " Os 6% são um exemplo." : "")
                   : "Informe o percentual de imposto sobre a venda."
                 : "A estimativa não inclui impostos."}{" "}
-            <Link to="/faq" target="_blank" rel="noopener">
+            <Link to="/faq#impostos" target="_blank" rel="noopener">
               Entenda os impostos
             </Link>
           </small>
@@ -724,7 +724,10 @@ export function MarginCalculator({ id }: { id: string | null }) {
             </p>
           )}
           <p>
-            Esta é uma estimativa para definir seu preço. Confirme os tributos
+            <Link to="/faq" target="_blank" rel="noopener">
+              Veja um exemplo de preço de serviço passo a passo
+            </Link>
+            . Esta é uma estimativa para definir seu preço. Confirme os tributos
             aplicáveis com seu contador.
           </p>
         </details>

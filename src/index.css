@@ -587,6 +587,9 @@ dialog .quiet {
 .page h1 {
   margin-bottom: 30px;
 }
+.faq-heading {
+  margin: 36px 0 20px;
+}
 .page details,
 .record {
   border-top: 1px solid var(--rule);

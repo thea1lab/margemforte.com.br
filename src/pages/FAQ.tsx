@@ -3,8 +3,27 @@ import { Contact } from "@/components/layout/Header";
 export default function FAQ() {
   return (
     <section className="page">
-      <h1>Perguntas frequentes</h1>
-      <details open>
+      <h1>Como calcular o preço de um serviço?</h1>
+      <p>
+        Comece pelo custo do trabalho. Se uma instalação leva três horas a R$
+        50,00 por hora, a mão de obra custa R$ 150,00. Some R$ 70,00 de
+        materiais e R$ 20,00 de deslocamento. O custo direto chega a R$ 240,00.
+      </p>
+      <p>
+        Se você gasta R$ 600,00 por mês com despesas fixas e faz dez
+        instalações, reserve mais R$ 60,00 por serviço. Agora o custo é de R$
+        300,00. Para obter uma margem de 20% com uma alíquota de 5% neste
+        exemplo, divida R$ 300,00 por 0,75. O preço de venda fica em R$ 400,00.
+        Desse total, R$ 20,00 vão para impostos e R$ 80,00 ficam como lucro.
+      </p>
+      <p>
+        <Link to="/">Calcule o preço com seus próprios custos</Link> ou confira
+        a <Link to="/#formula">fórmula do preço sugerido</Link>.
+      </p>
+      <h2 className="faq-heading">
+        Perguntas frequentes sobre custos, impostos e lucro
+      </h2>
+      <details id="impostos" open>
         <summary>Como calcular o imposto do MEI?</summary>
         <p>
           O DAS é mensal. Em 2026, o MEI prestador de serviços em geral paga R$
@@ -43,7 +62,7 @@ export default function FAQ() {
           Consultar o manual do Simples Nacional
         </a>
       </details>
-      <details>
+      <details id="valor-hora">
         <summary>Como calcular o valor da minha hora?</summary>
         <p>
           Divida a remuneração mensal que você deseja pelas horas que consegue
@@ -71,7 +90,7 @@ export default function FAQ() {
           acréscimo de 25% sobre o custo.
         </p>
       </details>
-      <details>
+      <details id="desconto">
         <summary>Quanto desconto posso dar?</summary>
         <p>
           Abra "Comparar com meu preço atual" e digite o valor que cobra. Se o
