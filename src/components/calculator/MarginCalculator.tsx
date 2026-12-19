@@ -146,8 +146,9 @@ function Select({
   return (
     <label className="field">
       {label}
-      <span className="control">
+      <span className="dropdown">
         <select
+          className="control"
           aria-label={label}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -158,7 +159,7 @@ function Select({
             </option>
           ))}
         </select>
-        <ChevronDown size={17} />
+        <ChevronDown aria-hidden="true" />
       </span>
     </label>
   );
@@ -338,21 +339,24 @@ export function MarginCalculator({ id }: { id: string | null }) {
                       placeholder="Nome do custo"
                       onChange={(e) => update(c.id, { label: e.target.value })}
                     />
-                    <select
-                      aria-label="Tipo de custo"
-                      value={c.type}
-                      onChange={(e) =>
-                        update(c.id, {
-                          type: e.target.value as CostItemType,
-                          value: "",
-                          rate: "",
-                        })
-                      }
-                    >
-                      <option value="currency">Total</option>
-                      <option value="hours_rate">Por hora</option>
-                      <option value="quantity_price">Por unidade</option>
-                    </select>
+                    <span className="dropdown cost-type">
+                      <select
+                        aria-label="Tipo de custo"
+                        value={c.type}
+                        onChange={(e) =>
+                          update(c.id, {
+                            type: e.target.value as CostItemType,
+                            value: "",
+                            rate: "",
+                          })
+                        }
+                      >
+                        <option value="currency">Total</option>
+                        <option value="hours_rate">Por hora</option>
+                        <option value="quantity_price">Por unidade</option>
+                      </select>
+                      <ChevronDown aria-hidden="true" />
+                    </span>
                     <button
                       aria-label={"Remover " + c.label}
                       onClick={() =>

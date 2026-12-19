@@ -284,20 +284,10 @@ h2 svg {
 .control.invalid {
   border-color: #b44113;
 }
-.control input,
-.control select {
+.control input {
   width: 100%;
   height: 100%;
   outline: none;
-}
-.control select {
-  appearance: none;
-  margin-right: -30px;
-  padding-right: 30px;
-  flex: 1;
-}
-.control svg {
-  pointer-events: none;
 }
 .control span,
 .margin .control {
@@ -324,14 +314,32 @@ h2 svg {
   gap: 9px;
   margin-bottom: 10px;
 }
-.extra select {
-  width: 38%;
+.extra .line button {
+  flex-shrink: 0;
+}
+.dropdown {
+  display: block;
+  position: relative;
+}
+.cost-type {
+  flex: 0 0 140px;
+}
+.dropdown svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 .extra select,
 .cost-name {
   margin: 0;
   height: 40px;
   padding: 0 8px;
+}
+.dropdown select {
+  appearance: none;
+  padding-right: 32px;
 }
 .separated,
 .compare {
@@ -751,11 +759,7 @@ dialog .quiet {
     gap: 6px;
     height: 45px;
   }
-  .control select {
-    font-size: 14px;
-    padding-right: 19px;
-    margin-right: -20px;
-  }
+
   .pair:has(select) {
     grid-template-columns: 1.25fr 1fr;
   }
@@ -769,7 +773,10 @@ dialog .quiet {
   .extra {
     padding: 10px;
   }
-  .extra select {
+  .cost-type {
+    flex-basis: 126px;
+  }
+  .dropdown select {
     font-size: 14px;
   }
   .summary,
