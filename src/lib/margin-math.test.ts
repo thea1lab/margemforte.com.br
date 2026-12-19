@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  maxMargin,
   quote,
   parseBR,
   calculateMargin,
@@ -577,5 +578,23 @@ describe("service quotes", () => {
     expect(parseBR("1.000")).toBe(1000);
     for (const value of ["-1", "12,345", "1abc", "1..2"])
       expect(parseBR(value)).toBeNaN();
+  });
+});
+
+describe("maximum selectable profit margin", () => {
+  it.each([
+    [0, 99.99],
+    [6, 93.99],
+    [15.5, 84.49],
+    [16.33, 83.66],
+    [99.99, 0],
+  ])("reserves room for costs at %s%% tax", (taxRate, expected) => {
+    const limit = maxMargin(taxRate);
+    expect(limit).toBe(expected);
+    const values = { ...input({ taxRate, desiredMargin: limit }), das: 0 };
+    expect(quote(values).error).toBeNull();
+    expect(
+      quote({ ...values, desiredMargin: limit + 0.01 }).error
+    ).toBeTruthy();
   });
 });

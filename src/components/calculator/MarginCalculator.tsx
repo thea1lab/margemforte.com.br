@@ -24,7 +24,7 @@ import {
   type SavedCalculation,
 } from "@/lib/storage";
 import { templates, getTemplate } from "@/lib/templates";
-import { parseBR, quote } from "@/lib/margin-math";
+import { maxMargin, parseBR, quote } from "@/lib/margin-math";
 import { ManagementGuide } from "./ManagementGuide";
 import { Contact, Logo } from "../layout/Header";
 
@@ -224,7 +224,12 @@ export function MarginCalculator({ id }: { id: string | null }) {
     0
   );
   const comparison = compareOpen ? parseBR(form.compare) : 0;
-  const margin = parseBR(form.margin);
+  const invalidRate = !Number.isFinite(rate) || rate >= 100;
+  const limit = maxMargin(invalidRate ? 0 : rate);
+  const requested = parseBR(form.margin);
+  const margin = Math.min(requested, limit);
+  const atLimit = !invalidRate && margin === limit && !!form.margin;
+  const sliderFill = limit ? ((margin || 0) / limit) * 100 : 0;
   const result = quote({
     variableCost: direct,
     fixedCostMonthly: parseBR(form.fixed),
@@ -240,16 +245,19 @@ export function MarginCalculator({ id }: { id: string | null }) {
     ? "Confira os custos. Use números positivos e até duas casas decimais."
     : mei && !das
       ? "Informe o valor mensal do DAS."
-      : percent && !form.rate
-        ? "Informe a alíquota efetiva sobre a venda."
-        : !form.margin
-          ? "Informe a margem desejada."
-          : rows.some(
-                (c) =>
-                  c.type !== "currency" && Boolean(c.value) !== Boolean(c.rate)
-              )
-            ? "Informe a quantidade e o preço ou as horas e o valor da hora."
-            : result.error;
+      : invalidRate
+        ? "Informe uma alíquota de 0% a 99,99%."
+        : percent && !form.rate
+          ? "Informe a alíquota efetiva sobre a venda."
+          : !form.margin
+            ? "Informe a margem desejada."
+            : rows.some(
+                  (c) =>
+                    c.type !== "currency" &&
+                    Boolean(c.value) !== Boolean(c.rate)
+                )
+              ? "Informe a quantidade e o preço ou as horas e o valor da hora."
+              : result.error;
   const parts = !error
     ? ([
         ["Custos diretos", result.direct, "#accab9"],
@@ -525,9 +533,15 @@ export function MarginCalculator({ id }: { id: string | null }) {
                 <input
                   aria-label="Margem em porcentagem"
                   inputMode="decimal"
-                  value={form.margin}
+                  aria-describedby="margin-hint"
+                  value={requested > limit ? text(limit) : form.margin}
                   onFocus={(e) => e.target.select()}
-                  onChange={(e) => change({ margin: e.target.value })}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    change({
+                      margin: parseBR(value) > limit ? text(limit) : value,
+                    });
+                  }}
                 />
                 %
               </span>
@@ -536,17 +550,26 @@ export function MarginCalculator({ id }: { id: string | null }) {
               type="range"
               id="margin"
               min="0"
-              max="100"
-              value={Math.min(100, margin || 0)}
-              onChange={(e) => change({ margin: e.target.value })}
+              max={limit}
+              step="0.01"
+              aria-describedby="margin-hint"
+              aria-valuetext={text(margin || 0) + "%"}
+              value={margin || 0}
+              onChange={(e) => change({ margin: text(e.target.valueAsNumber) })}
               style={{
-                background: `linear-gradient(to right,#235d46 ${margin || 0}%,#dce5dc 0)`,
+                background: `linear-gradient(to right,#235d46 ${sliderFill}%,#dce5dc 0)`,
               }}
             />
             <div className="between">
               <small>0%</small>
-              <small>100%</small>
+              <small>Máx. {text(limit)}%</small>
             </div>
+            <small id="margin-hint" role="status">
+              {atLimit &&
+                (rate > 0
+                  ? `Se você cobrar R$ 100,00, vai pagar ${money(rate)} de impostos. Para lucrar os ${money(100 - rate)} restantes (${text((10000 - Math.round(rate * 100)) / 100)}%), o custo do serviço teria que ser zero.`
+                  : "Uma margem de 100% significa lucrar R$ 100,00 a cada R$ 100,00 cobrados. Qualquer gasto com materiais, mão de obra ou outras despesas reduz esse lucro.")}
+            </small>
           </div>
           <button
             className="quiet compare"

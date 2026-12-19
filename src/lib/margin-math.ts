@@ -115,6 +115,11 @@ export function parseBR(value: string): number {
 }
 
 const cents = (n: number) => Math.round((n + Number.EPSILON) * 100);
+// Percentages use hundredths of a point. Keep the pricing denominator positive.
+export function maxMargin(taxRate: number) {
+  return Math.max(0, 9999 - cents(taxRate)) / 100;
+}
+
 // Allocate monthly expenses once per job. Round the quote up to preserve the target.
 export function quote({
   variableCost,

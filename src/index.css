@@ -360,7 +360,7 @@ small a {
 }
 .margin .control {
   margin: 0;
-  width: 94px;
+  flex: 0 0 100px;
   height: 40px;
   gap: 6px;
 }
@@ -389,6 +389,9 @@ input[type="range"]::-webkit-slider-thumb {
 }
 .margin small {
   margin-top: 11px;
+}
+#margin-hint:empty {
+  margin: 0;
 }
 .compare {
   width: 100%;
