@@ -8,6 +8,7 @@ export function Footer() {
           <Logo />
         </a>
         <span>Margem Forte é uma ferramenta gratuita da A1 Lab.</span>
+        <Link to="/blog">Blog</Link>
         <a href="/llms.txt">Guia para agentes</a>
         <Link to="/faq">Perguntas frequentes</Link>
       </div>

@@ -1,3 +1,5 @@
+import { Article, Blog } from "./pages/Blog";
+import { posts } from "./lib/blog";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { PageMetadata } from "./components/PageMetadata";
 import { Toaster } from "sonner";
@@ -32,6 +34,14 @@ export default function App() {
               key={tool.path}
               path={tool.path}
               element={<ToolPage key={tool.path} tool={tool} />}
+            />
+          ))}
+          <Route path="/blog" element={<Blog />} />
+          {posts.map((post) => (
+            <Route
+              key={post.path}
+              path={post.path}
+              element={<Article post={post} />}
             />
           ))}
           <Route path="/faq" element={<FAQ />} />

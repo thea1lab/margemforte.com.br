@@ -1,3 +1,4 @@
+import { BlogLinks } from "./Blog";
 import { MarginCalculator } from "@/components/calculator/MarginCalculator";
 import { useSearchParams } from "react-router-dom";
 export default function Index() {
@@ -16,6 +17,7 @@ export default function Index() {
         <img alt="" src="/growth.svg" width="298" height="148" />
       </div>
       <MarginCalculator key={id} id={id} />
+      <BlogLinks />
     </>
   );
 }

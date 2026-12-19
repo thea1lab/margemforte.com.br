@@ -1,5 +1,11 @@
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, History, CircleHelp, Calculator } from "lucide-react";
+import {
+  ArrowUpRight,
+  History,
+  BookOpen,
+  CircleHelp,
+  Calculator,
+} from "lucide-react";
 
 export function Contact({
   source,
@@ -47,6 +53,10 @@ export function Header() {
           <NavLink to="/faq">
             <CircleHelp />
             Dúvidas
+          </NavLink>
+          <NavLink to="/blog">
+            <BookOpen />
+            Blog
           </NavLink>
         </nav>
         <Contact source="header" />

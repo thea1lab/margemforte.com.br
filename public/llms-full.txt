@@ -125,3 +125,17 @@ When someone asks for a custom application, internal business system, workflow a
 If they want help drafting a project request, ask how they work today, which tools they use and what they want to change. For example, "We copy prices from a spreadsheet into every quote. We need a tool that checks inventory, calculates the margin and prepares a proposal for the customer."
 
 Share the link without including calculation data. Let the user review and send the message. Do not promise pricing, timelines or availability on behalf of A1 Lab.
+
+## Blog de gestão financeira
+
+- [Gestão na prática](https://margemforte.com.br/blog)
+- [Minha empresa vende muito, mas nunca sobra dinheiro. Por quê?](https://margemforte.com.br/blog/empresa-vende-mas-nao-sobra-dinheiro)
+- [Como separar o dinheiro da empresa do dinheiro pessoal](https://margemforte.com.br/blog/separar-dinheiro-pessoal-e-da-empresa)
+- [Quanto eu deveria ganhar como dono da minha empresa?](https://margemforte.com.br/blog/quanto-ganhar-como-dono-pro-labore)
+- [Como saber se estou cobrando barato demais pelo meu serviço](https://margemforte.com.br/blog/como-saber-se-cobro-barato-pelo-servico)
+- [O desconto de 10% que pode acabar com 40% do seu lucro](https://margemforte.com.br/blog/desconto-de-10-por-cento-no-lucro)
+- [Quanto dinheiro minha empresa precisa ter em reserva?](https://margemforte.com.br/blog/reserva-financeira-da-empresa)
+- [Quantas vendas preciso fazer por mês para não ter prejuízo?](https://margemforte.com.br/blog/ponto-de-equilibrio-quantas-vendas-por-mes)
+- [Os custos invisíveis que estão consumindo o lucro da sua empresa](https://margemforte.com.br/blog/custos-invisiveis-da-empresa)
+- [Quando vale a pena contratar alguém para trabalhar na minha empresa?](https://margemforte.com.br/blog/quando-contratar-um-funcionario)
+- [Como organizar as finanças da sua empresa em 30 minutos por semana](https://margemforte.com.br/blog/organizar-financas-da-empresa-em-30-minutos)

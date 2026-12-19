@@ -1,3 +1,4 @@
+import { BlogLinks } from "./Blog";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { RotateCcw, SlidersHorizontal, ArrowLeft } from "lucide-react";
@@ -156,6 +157,7 @@ export default function ToolPage({ tool }: { tool: Tool }) {
         </section>
       </div>
       <ToolLinks current={tool.path} />
+      <BlogLinks kind={tool.kind} />
     </>
   );
 }

@@ -17,6 +17,7 @@ const app = (
 if (
   root.hasChildNodes() &&
   (tools.some((tool) => tool.path === location.pathname) ||
+    /^\/blog(\/|$)/.test(location.pathname) ||
     location.pathname === "/faq" ||
     (location.pathname === "/" &&
       !new URLSearchParams(location.search).has("id") &&
