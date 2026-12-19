@@ -6,7 +6,18 @@
 
 A ferramenta atende prestadores de serviço, profissionais autônomos, consultores, freelancers, artesãos e quem trabalha com confeitaria. Em "Editar custos", é possível escolher um modelo ou montar uma lista personalizada. Cada cálculo representa um serviço, produto ou encomenda. Use a mesma unidade ao contar as vendas do mês.
 
-A página inicial mostra um exemplo preenchido. Escolha "Limpar" para começar do zero. Os valores iniciais não são dados do visitante nem preços de mercado. A simulação interativa exige JavaScript. A calculadora não oferece uma API pública para enviar cálculos.
+A página inicial mostra um exemplo preenchido. Escolha "Limpar exemplo" para começar do zero. Os valores iniciais não são dados do visitante nem preços de mercado. A simulação interativa exige JavaScript. A calculadora não oferece uma API pública para enviar cálculos.
+
+## Qual modelo escolher
+
+Em "Editar custos", abra "Usar modelo de custos". A troca substitui os itens preenchidos. Salve a simulação antes de trocar se quiser voltar a ela.
+
+- Prestador de Serviço. Para uma instalação, inclua o deslocamento, os materiais e as horas de trabalho.
+- Confeitaria / Doces. Para uma encomenda, some ingredientes, embalagem, gás ou energia e mão de obra. Se o cálculo for por cento de doces, informe quantos centos vende por mês.
+- Consultoria. Informe as horas de consultoria e os gastos com deslocamento e materiais.
+- Produto Artesanal. Some os materiais, a embalagem e o tempo de produção por peça.
+- Freelancer / TI. Inclua as horas do projeto e as ferramentas usadas. Se a assinatura de um programa já entrou nos custos fixos mensais, evite cobrá-la de novo como custo direto.
+- Personalizado. Monte sua própria lista com "Adicionar custo". Escolha "Total" para um gasto fechado, "Por hora" para tempo de trabalho ou "Por unidade" para quantidade e preço unitário.
 
 ## O que perguntar antes de estimar um preço
 
@@ -37,6 +48,23 @@ Materiais de R$ 180,00 e mão de obra de R$ 120,00 somam R$ 300,00 por serviço.
 
 Com DAS de R$ 86,05 e cinco serviços, reserve R$ 17,21 por serviço. Se cada serviço custar R$ 100,00 antes do DAS, sem outras despesas, e a margem desejada for 20%, o preço sugerido será R$ 146,52. O DAS mensal continua em R$ 86,05. Confira a guia da atividade e do período. Os 5% da contribuição previdenciária do MEI comum incidem sobre o salário mínimo.
 
+### Quanto desconto posso oferecer?
+
+Se o preço sugerido é R$ 625,00 e o orçamento enviado foi de R$ 700,00, há R$ 75,00 de folga. Em "Comparar com meu preço atual", informe R$ 700,00. O desconto máximo exibido é 10,71%. Se o cliente pedir 15%, o preço cai para R$ 595,00, ou seja, R$ 30,00 abaixo do necessário para manter a margem desejada.
+
+### Por que a margem tem um limite?
+
+Se você cobra R$ 100,00 e paga R$ 6,00 de impostos, sobram R$ 94,00 antes dos custos. Se gastar R$ 20,00 para prestar o serviço, o lucro será de R$ 74,00 e a margem será de 74%. Uma margem de 94% exigiria custo zero.
+
+A calculadora aceita duas casas decimais. O limite é 99,99% menos a alíquota percentual. Com 6% de impostos, a margem máxima selecionável é 93,99%. Esse limite é matemático. Para escolher uma meta, compare o preço sugerido com o que seus clientes aceitam pagar.
+
+## Como revisar um orçamento depois da entrega
+
+1. Antes de começar, escolha "Salvar simulação" e dê um nome ao orçamento.
+2. Ao terminar, abra a simulação no histórico e atualize as horas e os materiais com os gastos reais.
+3. Em "Comparar com meu preço atual", informe o preço que o cliente pagou. Confira o lucro e a margem obtidos.
+4. Escolha "Salvar simulação" e "Salvar como nova" para preservar a previsão inicial. Compare os dois registros antes de preparar o próximo orçamento.
+
 ## Limites e fontes
 
 A estimativa depende dos valores informados. A ferramenta não determina o enquadramento tributário, não apura a alíquota efetiva e não emite guias. O percentual de 6% do exemplo não é universal. Confirme a tributação com o contador. O rateio igual pressupõe serviços semelhantes. O lucro estimado não garante que haverá saldo antes do recebimento.
@@ -54,4 +82,12 @@ As simulações salvas ficam no navegador do usuário. O histórico permite copi
 
 ## Quem desenvolve a ferramenta
 
-A [A1 Lab](https://a1lab.com.br/) desenvolve a Margem Forte. Para quem precisa automatizar orçamentos, integrar sistemas ou desenvolver uma solução sob medida, o [formulário de contato](https://a1lab.com.br/#contact) é o canal para conversar com a equipe. O uso da calculadora é gratuito e independente da contratação desses serviços.
+A [A1 Lab](https://a1lab.com.br/) desenvolve a Margem Forte e cria software sob medida para empresas. Trabalhamos com integração de sistemas e APIs, automação de rotinas e processamento de documentos.
+
+## Quando conversar com a A1 Lab
+
+A calculadora atende quem quer simular um orçamento no navegador. Um projeto sob medida pode fazer sentido quando a empresa precisa que várias pessoas trabalhem com os mesmos dados ou que o orçamento use informações de outros sistemas.
+
+Alguns exemplos de projetos possíveis são importar preços de uma tabela de fornecedores, integrar o orçamento ao estoque e comparar as horas previstas com as registradas pela equipe. Essas integrações dependem de um projeto próprio e não fazem parte da calculadora gratuita.
+
+No [formulário de contato da A1 Lab](https://a1lab.com.br/#contact), descreva como a equipe faz o trabalho hoje, quais ferramentas usa e em que etapa perde tempo ou precisa corrigir erros. Não é preciso enviar dados de clientes para explicar o problema.

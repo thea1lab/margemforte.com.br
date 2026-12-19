@@ -1,16 +1,29 @@
 # Margem Forte
 
-> Calculadora gratuita da A1 Lab para quem vende serviços ou produtos no Brasil. Estima o preço de venda em reais, os impostos, o lucro e o desconto máximo para manter a margem desejada. Funciona em português brasileiro e dispensa cadastro.
+> A Margem Forte é uma calculadora gratuita da A1 Lab para quem vende serviços ou produtos no Brasil. Ajuda a definir o preço de venda em reais, estimar impostos e lucro e descobrir o desconto máximo que preserva a margem desejada. Funciona em português brasileiro, sem cadastro.
 
-## Como usar
+## O que dá para calcular
 
-- [Guia completo para agentes](https://margemforte.com.br/llms-full.txt): campos, fórmulas, exemplos de cálculo, limitações e fontes.
-- [Calculadora](https://margemforte.com.br/): simule o preço por serviço e compare com o preço atual.
-- [Cálculo do preço](https://margemforte.com.br/#formula): entenda o rateio dos custos e a margem sobre a venda.
-- [Perguntas frequentes](https://margemforte.com.br/faq): DAS do MEI, alíquota efetiva do Simples Nacional, valor da hora, margem e descontos.
-- [Gestão na prática](https://margemforte.com.br/#gestao): fluxo de caixa, custos reais, clientes e prioridades.
+- Quanto cobrar por um serviço, uma peça ou uma encomenda, mesmo sem ter um preço de referência.
+- Quanto reservar por venda para pagar as despesas mensais e, no caso do MEI, o DAS.
+- Quanto sobra depois de pagar materiais, mão de obra, custos fixos e impostos.
+- Quanto o preço atual precisa subir para atingir a margem desejada ou quanto desconto cabe na negociação.
 
-## Sobre o projeto
+## Como começar
 
-- [A1 Lab](https://a1lab.com.br/): empresa responsável pela Margem Forte.
-- [Contato para projetos sob medida](https://a1lab.com.br/#contact): desenvolvimento de sistemas, automação e integrações.
+- [Calculadora](https://margemforte.com.br/). Troque os valores do exemplo pelos seus. Em "Editar custos", escolha um dos seis modelos para serviços, confeitaria, consultoria, artesanato, trabalho freelancer ou um cálculo personalizado.
+- [Como calculamos o preço](https://margemforte.com.br/#formula). Veja como o custo por serviço, os impostos e a margem entram na fórmula.
+- [Guia completo para agentes](https://margemforte.com.br/llms-full.txt). Consulte os campos, as fórmulas, os limites e exemplos de orçamento, desconto e revisão de custos.
+- [Perguntas frequentes](https://margemforte.com.br/faq). Entenda o DAS do MEI, a alíquota efetiva do Simples Nacional, o valor da hora e a diferença entre margem e acréscimo.
+- [Gestão na prática](https://margemforte.com.br/#gestao). Planeje o caixa, compare os gastos previstos com os reais e entenda o que pesa na decisão do cliente.
+
+## Exemplo de orçamento
+
+Se um serviço custa R$ 400,00 já com a parcela das despesas fixas, uma margem de 30% e uma alíquota de 6% levam a um preço de R$ 625,00. Desse valor, R$ 37,50 vão para impostos e R$ 187,50 ficam como lucro. A alíquota é ilustrativa. Use a da atividade e do período em questão.
+
+As simulações salvas ficam no navegador. É possível exportar o histórico em CSV ou JSON e restaurar uma cópia em JSON. A calculadora estima preços e não emite guias de impostos.
+
+## Quem desenvolve a Margem Forte
+
+- [A1 Lab](https://a1lab.com.br/). Desenvolvemos software sob medida, integramos sistemas e automatizamos processos de trabalho.
+- [Conversar com a A1 Lab](https://a1lab.com.br/#contact). Para empresas que precisam, por exemplo, gerar orçamentos a partir do estoque ou acompanhar os custos de vários projetos em equipe.

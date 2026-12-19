@@ -82,6 +82,16 @@ svg {
   width: min(1140px, 89%);
   margin: auto;
 }
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+main.wrap {
+  flex: 1;
+  margin-block: 0;
+}
 header {
   border-bottom: 1px solid var(--rule);
 }
@@ -573,7 +583,6 @@ dialog .quiet {
 .page {
   max-width: 850px;
   margin: 60px auto 100px;
-  min-height: 55vh;
 }
 .page h1 {
   margin-bottom: 30px;
