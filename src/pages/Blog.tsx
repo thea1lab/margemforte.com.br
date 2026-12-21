@@ -1,8 +1,15 @@
+import { MonthlyMargin } from "@/components/calculator/MonthlyMargin";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Contact, Logo } from "@/components/layout/Header";
 import { formatDate, newest, posts, type Post } from "@/lib/blog";
 import { tools } from "@/lib/tools";
+
+function editionDate(post: Post) {
+  return post.week
+    ? "Semana de " + formatDate(post.week)
+    : "Publicado em " + formatDate(post.published);
+}
 
 function ReadingList({
   items,
@@ -16,7 +23,7 @@ function ReadingList({
       {items.map((post) => (
         <Link key={post.path} to={post.path}>
           <div>
-            {full && <small>Semana de {formatDate(post.week)}</small>}
+            {full && <small>{editionDate(post)}</small>}
             <strong>{post.title}</strong>
             {full && <p>{post.description}</p>}
           </div>
@@ -77,7 +84,7 @@ export function Blog() {
       </p>
       <section className="journal-feature">
         <div>
-          <small>Semana de {formatDate(lead.week)}</small>
+          <small>{editionDate(lead)}</small>
           <h2>
             <Link to={lead.path}>{lead.title}</Link>
           </h2>
@@ -117,8 +124,8 @@ export function Article({ post }: { post: Post }) {
         <h1>{post.title}</h1>
         <p className="byline">
           Por <a href="https://a1lab.com.br/">A1 Lab</a> · Publicado em{" "}
-          <time dateTime={post.published}>{formatDate(post.published)}</time> ·
-          Semana de {formatDate(post.week)}
+          <time dateTime={post.published}>{formatDate(post.published)}</time>
+          {post.week && " · " + editionDate(post)}
         </p>
         <div className="story">
           <div>
@@ -130,9 +137,14 @@ export function Article({ post }: { post: Post }) {
             {post.steps.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            {post.tool === "margin" && <MonthlyMargin />}
             <Link
               className="quiet"
-              to={tool?.path ?? "/calculadora/preco-de-venda"}
+              to={
+                post.tool === "margin"
+                  ? "/"
+                  : (tool?.path ?? "/calculadora/preco-de-venda")
+              }
             >
               {post.action} <ArrowRight />
             </Link>

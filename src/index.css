@@ -1389,3 +1389,32 @@ small a {
     flex-shrink: 0;
   }
 }
+
+.monthly-margin {
+  margin-top: 32px;
+  background: var(--wash);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.story .monthly-margin h2 {
+  margin: 0 0 12px;
+}
+.monthly-margin .costs {
+  align-items: end;
+}
+.monthly-margin output {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-top: 1px solid var(--rule);
+  margin-top: 22px;
+  padding-top: 18px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .monthly-margin .costs {
+    grid-template-columns: 1fr;
+  }
+}

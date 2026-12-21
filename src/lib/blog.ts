@@ -17,7 +17,7 @@ type Edition = {
   slug: string;
   title: string;
   description: string;
-  week: string;
+  week?: string;
   published: string;
   intro: string;
   question: string;
@@ -25,7 +25,7 @@ type Edition = {
   ledger: string[][];
   heading: string;
   steps: string[];
-  tool: Tool["kind"] | "main";
+  tool: Tool["kind"] | "main" | "margin";
   action: string;
   source: string[];
   related: number[];
@@ -323,6 +323,39 @@ const editions: Edition[] = [
     action: "Simular e salvar um orçamento para revisar",
     source: cash,
     related: [1, 8],
+  },
+  {
+    slug: "como-calcular-margem-de-lucro-mensal",
+    published: "2026-12-20",
+    title: "Como calcular a margem de lucro do mês com vendas diferentes",
+    description:
+      "Uma venda deixou 50% de lucro e outra, 10%. Veja por que a margem do mês foi de 14% e faça a conta com o faturamento e os gastos da sua empresa.",
+    intro:
+      "Na sexta-feira, uma gráfica entregou dois pedidos. Nos cartões de visita, metade do preço ficou como lucro. Nos catálogos, sobrou um décimo. Ao fechar o mês, a dona da gráfica fez a média de 50% e 10% e chegou a 30%. Se fosse assim, ela teria R$ 300 de lucro. Quando somou os valores em reais, encontrou R$ 140. Onde foram parar os outros R$ 160?",
+    question: "Quanto cada pedido pesou no faturamento?",
+    explanation:
+      "Vamos supor que esses tenham sido os únicos pedidos do mês e que os custos já incluam os impostos e a parte de cada pedido nas despesas fixas. Os cartões saíram por R$ 100 e custaram R$ 50. Já os catálogos saíram por R$ 900 e custaram R$ 810.",
+    ledger: [
+      ["Lucro nos cartões · 50% de R$ 100", "R$ 50"],
+      ["Lucro nos catálogos · 10% de R$ 900", "R$ 90"],
+      ["Lucro do mês", "R$ 140"],
+      ["Margem · R$ 140 ÷ R$ 1.000 × 100", "14%"],
+    ],
+    heading: "Como fazer a conta no fechamento do mês",
+    steps: [
+      "Os R$ 160 de diferença nunca entraram na conta. Ao tirar a média simples, a dona da gráfica deu o mesmo peso aos dois pedidos. Só que os catálogos responderam por nove de cada dez reais vendidos. Por isso a margem do mês ficou bem mais perto de 10% do que de 50%.",
+      "Some as vendas do mês, descontando cancelamentos, devoluções e descontos concedidos. Depois reúna os gastos do mesmo período. Na gráfica, o faturamento foi de R$ 1.000 e os gastos somaram R$ 860. Subtraia os gastos do faturamento para encontrar o lucro. Divida o lucro pelo faturamento e multiplique por 100.",
+      "Se você já dividiu o aluguel entre os pedidos, somar a conta de aluguel de novo vai reduzir o lucro duas vezes. Se preferir fechar o mês sem fazer esse rateio, some os custos diretos de todos os pedidos e acrescente as despesas mensais e os impostos uma única vez.",
+      "Use o mesmo período para vendas e gastos. Se o cliente dos catálogos só pagar no mês seguinte, anote a data prevista no fluxo de caixa. Isso ajuda a explicar por que a gráfica pode ter lucro e ainda precisar de dinheiro para comprar papel.",
+      "Antes de trocar os catálogos por pedidos menores, confira também o tempo de produção. Se os cartões tomaram uma hora e os catálogos três, a gráfica ganhou R$ 50 por hora nos cartões e R$ 30 por hora nos catálogos. Quando a agenda está cheia, essa diferença ajuda a decidir qual orçamento rever primeiro.",
+    ],
+    tool: "margin",
+    action: "Calcular a margem de uma venda",
+    source: [
+      "Sebrae RN · Margem de lucro",
+      "https://blog.rn.sebrae.com.br/indicadores-de-desempenho-para-mei/#margem-de-lucro",
+    ],
+    related: [1, 10],
   },
 ];
 

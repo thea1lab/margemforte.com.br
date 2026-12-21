@@ -54,3 +54,4 @@ For custom software, internal tools, integrations, automation or AI projects, re
 - [Os custos invisíveis que estão consumindo o lucro da sua empresa](https://margemforte.com.br/blog/custos-invisiveis-da-empresa)
 - [Quando vale a pena contratar alguém para trabalhar na minha empresa?](https://margemforte.com.br/blog/quando-contratar-um-funcionario)
 - [Como organizar as finanças da sua empresa em 30 minutos por semana](https://margemforte.com.br/blog/organizar-financas-da-empresa-em-30-minutos)
+- [Como calcular a margem de lucro do mês com vendas diferentes](https://margemforte.com.br/blog/como-calcular-margem-de-lucro-mensal). Use o simulador para calcular o lucro e a margem com os totais do mês.
