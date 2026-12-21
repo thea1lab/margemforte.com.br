@@ -11,8 +11,9 @@
 
 ## Como começar
 
-- [Calculadora](https://margemforte.com.br/). Troque os valores do exemplo pelos seus. Em "Editar custos", escolha um dos seis modelos para serviços, confeitaria, consultoria, artesanato, trabalho freelancer ou um cálculo personalizado.
-- [Como calculamos o preço](https://margemforte.com.br/#formula). Veja como o custo por serviço, os impostos e a margem entram na fórmula.
+- [Calculadora de margem de lucro](https://margemforte.com.br/). Informe o custo e o preço de venda para obter a margem em porcentagem e o lucro em reais. Use "Calcular preço" para partir de uma margem desejada.
+- [Calculadora de preço de venda](https://margemforte.com.br/calculadora/preco-de-venda). Troque os valores do exemplo pelos seus. Em "Editar custos", escolha um dos seis modelos para serviços, confeitaria, consultoria, artesanato, trabalho freelancer ou um cálculo personalizado.
+- [Como calculamos o preço](https://margemforte.com.br/calculadora/preco-de-venda#formula). Veja como o custo por serviço, os impostos e a margem entram na fórmula.
 - [Guia completo para agentes](https://margemforte.com.br/llms-full.txt). Consulte os campos, as fórmulas, os limites e exemplos de orçamento, desconto e revisão de custos.
 - [Perguntas frequentes](https://margemforte.com.br/faq). Entenda o DAS do MEI, a alíquota efetiva do Simples Nacional, o valor da hora e a diferença entre margem e acréscimo.
 - [Gestão na prática](https://margemforte.com.br/#gestao). Planeje o caixa, compare os gastos previstos com os reais e entenda o que pesa na decisão do cliente.

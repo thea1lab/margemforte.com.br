@@ -38,7 +38,11 @@ export default function Historico() {
         outro aparelho, exporte e importe o arquivo JSON.
       </p>
       <div className="line tools">
-        <Link className="btn green" to="/" state={{ blank: true }}>
+        <Link
+          className="btn green"
+          to="/calculadora/preco-de-venda"
+          state={{ blank: true }}
+        >
           <Plus />
           Nova simulação
         </Link>
@@ -148,7 +152,10 @@ export default function Historico() {
             >
               <Trash2 />
             </button>
-            <Link className="btn green" to={"/?id=" + encodeURIComponent(r.id)}>
+            <Link
+              className="btn green"
+              to={"/calculadora/preco-de-venda?id=" + encodeURIComponent(r.id)}
+            >
               Abrir
               <ArrowRight />
             </Link>

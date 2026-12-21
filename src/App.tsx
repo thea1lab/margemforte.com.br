@@ -8,6 +8,7 @@ import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import ToolPage from "./pages/ToolPage";
 import { tools } from "./lib/tools";
+import Price from "./pages/Price";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import FAQ from "./pages/FAQ";
@@ -29,6 +30,7 @@ export default function App() {
       <main className="wrap">
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/calculadora/preco-de-venda" element={<Price />} />
           {tools.map((tool) => (
             <Route
               key={tool.path}

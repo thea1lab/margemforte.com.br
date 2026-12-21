@@ -1260,3 +1260,132 @@ small a {
     display: none;
   }
 }
+
+.hero p {
+  max-width: 74ch;
+}
+.mode {
+  display: flex;
+  background: var(--wash);
+  padding: 4px;
+  gap: 4px;
+  border-radius: 9px;
+  margin-top: 20px;
+}
+.mode button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 620;
+  min-height: 44px;
+  border-radius: 6px;
+  color: var(--green);
+}
+.mode button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.mode button[aria-pressed="false"]:hover {
+  background: #dce6dc;
+}
+.quick-tax {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 18px;
+  margin-top: 20px;
+}
+.quick-tax small {
+  margin: 0 0 4px;
+}
+.quick .advanced {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  justify-content: space-between;
+}
+.quick .advanced:hover {
+  text-decoration: underline;
+}
+.quick .per {
+  margin-top: 8px;
+}
+.quick-formula {
+  margin-top: 23px;
+  color: #dce7df;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.shortfall {
+  margin: 16px 0;
+  color: #ffcfaa;
+}
+.quick .costs {
+  align-items: end;
+}
+@media (max-width: 600px) {
+  .quick {
+    gap: 14px;
+  }
+  .quick .costs,
+  .mode,
+  .quick-tax,
+  .quick .advanced {
+    margin-top: 14px;
+  }
+  .mode button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .mode svg {
+    width: 15px;
+  }
+  .quick-tax {
+    gap: 10px;
+    align-items: center;
+  }
+  .quick-tax small {
+    margin: 0;
+  }
+  .quick .advanced {
+    padding-top: 13px;
+  }
+  .quick .bar {
+    margin: 16px 0;
+  }
+  .quick .amount {
+    font-size: 43px;
+  }
+}
+@media (max-width: 420px) {
+  .mode svg {
+    display: none;
+  }
+  .mode button {
+    font-size: 13px;
+  }
+}
+.quick,
+.quick #resultado {
+  scroll-margin-top: 20px;
+}
+.tool-reading article p + h2 {
+  margin-top: 25px;
+}
+@media (max-width: 600px) {
+  .quick .per {
+    font-size: 14px;
+  }
+  .quick .between h2 {
+    font-size: 18px;
+  }
+  .quick .quiet {
+    flex-shrink: 0;
+  }
+}

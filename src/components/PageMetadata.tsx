@@ -13,7 +13,13 @@ const pages = {
   "/": {
     title: "Calculadora de margem de lucro e preço de venda | Margem Forte",
     description:
-      "Calcule quanto cobrar por um serviço ou produto. Inclua mão de obra, custos fixos e impostos para ver seu lucro e o desconto máximo. Grátis, sem cadastro.",
+      "Informe custo e preço de venda para calcular a margem de lucro em porcentagem e o lucro em reais. Veja também quanto cobrar para atingir sua meta.",
+  },
+  "/calculadora/preco-de-venda": {
+    title:
+      "Calculadora de preço de venda para serviços e produtos | Margem Forte",
+    description:
+      "Descubra quanto cobrar com materiais, mão de obra, custos fixos, DAS ou impostos sobre a venda. Compare com seu preço atual e salve o orçamento.",
   },
   "/faq": {
     title: "Como calcular o preço de um serviço e os impostos | Margem Forte",
@@ -56,10 +62,8 @@ export function PageMetadata() {
       </Helmet>
     );
   const url = base + pathname;
-  const image =
-    post || pathname === "/blog"
-      ? base + "/social/" + (post?.slug ?? "blog") + ".png"
-      : undefined;
+  const slug = pathname.split("/").pop() || "margem";
+  const image = base + "/social/" + slug + ".png";
   const data = {
     "@context": "https://schema.org",
     url,
@@ -94,23 +98,30 @@ export function PageMetadata() {
               datePublished: p.published,
             })),
           }
-        : pathname === "/" || tool
+        : pathname === "/" || pathname === "/calculadora/preco-de-venda" || tool
           ? {
               "@type": "WebApplication",
-              name: tool?.title ?? "Margem Forte",
+              name: tool?.title ?? page.title.split(" | ")[0],
               applicationCategory: "BusinessApplication",
               operatingSystem: "Any",
               isAccessibleForFree: true,
               offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
               featureList: tool
                 ? tool.fields.map((field) => field[1])
-                : [
-                    "Preço sugerido por serviço",
-                    "Rateio do DAS mensal do MEI",
-                    "Estimativa de impostos e lucro",
-                    "Desconto máximo",
-                    "Histórico local e exportação CSV e JSON",
-                  ],
+                : pathname === "/"
+                  ? [
+                      "Margem de lucro em porcentagem",
+                      "Lucro ou prejuízo em reais",
+                      "Preço de venda para a margem desejada",
+                      "Impostos sobre a venda",
+                    ]
+                  : [
+                      "Preço sugerido por serviço",
+                      "Rateio do DAS mensal do MEI",
+                      "Estimativa de impostos e lucro",
+                      "Desconto máximo",
+                      "Histórico local e exportação CSV e JSON",
+                    ],
             }
           : {
               "@type": "WebPage",
@@ -127,9 +138,9 @@ export function PageMetadata() {
       {post && (
         <meta property="article:published_time" content={post.published} />
       )}
-      {image && <meta property="og:image" content={image} />}
-      {image && <meta property="og:image:alt" content={page.title} />}
-      {image && <meta name="twitter:card" content="summary_large_image" />}
+      <meta property="og:image" content={image} />
+      <meta property="og:image:alt" content={page.title} />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:title" content={page.title} />
       <meta property="og:description" content={page.description} />
       <meta property="og:url" content={url} />

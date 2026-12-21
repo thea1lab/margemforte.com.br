@@ -28,11 +28,18 @@ export function ToolLinks({ current }: { current?: string }) {
         </p>
       </div>
       <div>
-        <Link to="/">
+        <Link to={current ? "/" : "/#calcular"}>
           <Calculator />
-          Margem de lucro por serviço
+          Margem de lucro
           <ArrowUpRight />
         </Link>
+        {current !== "/calculadora/preco-de-venda" && (
+          <Link to="/calculadora/preco-de-venda">
+            <Calculator />
+            Preço de venda detalhado
+            <ArrowUpRight />
+          </Link>
+        )}
         {tools
           .filter((tool) => tool.path !== current)
           .map((tool) => {

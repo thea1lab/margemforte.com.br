@@ -127,12 +127,21 @@ export function MarginCalculator({ id }: { id: string | null }) {
   const navigate = useNavigate();
   const [saved, setSaved] = useState(() => (id ? getCalculation(id) : null));
   const location = useLocation();
-  const [form, set] = useState(() =>
-    initial(saved, !id && !location.state?.blank)
-  );
+  const [form, set] = useState(() => {
+    const draft = !id && location.state?.draft;
+    if (!draft) return initial(saved, !id && !location.state?.blank);
+    return {
+      ...initial(),
+      rows: [item("Custo informado", draft.cost)],
+      rate: draft.rate,
+      regime: parseBR(draft.rate) > 0 ? "custom" : "none",
+      margin: draft.margin,
+      compare: draft.compare,
+    };
+  });
   const [name, setName] = useState(saved?.name || "");
   const [compareOpen, showCompare] = useState(
-    !!saved?.comparePrice || (!!saved && saved.comparePrice === undefined)
+    !!form.compare && parseBR(form.compare) > 0
   );
   const [editing, edit] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
@@ -148,7 +157,11 @@ export function MarginCalculator({ id }: { id: string | null }) {
     setName("");
     edit(false);
     showCompare(false);
-    if (id) navigate("/", { replace: true, state: { blank: !example } });
+    if (id || location.state?.draft)
+      navigate("/calculadora/preco-de-venda", {
+        replace: true,
+        state: { blank: !example },
+      });
   }
   const mei = form.regime === "mei",
     percent = !mei && form.regime !== "none";
@@ -209,7 +222,9 @@ export function MarginCalculator({ id }: { id: string | null }) {
                     Boolean(c.value) !== Boolean(c.rate)
                 )
               ? "Informe a quantidade e o preço ou as horas e o valor da hora."
-              : result.error;
+              : compareOpen && form.compare && comparison === 0
+                ? "Informe um preço maior que zero ou deixe a comparação em branco."
+                : result.error;
   const parts = !error
     ? ([
         ["Custos diretos", result.direct, "#accab9"],
@@ -364,6 +379,12 @@ export function MarginCalculator({ id }: { id: string | null }) {
               )
             )}
           </div>
+          {form.rows.some((c) => c.label === "Custo informado") && (
+            <small>
+              O custo veio da calculadora de margem. Ao detalhar os gastos,
+              desconte desse valor o que já estiver incluído.
+            </small>
+          )}
           <div className="cost-actions">
             <button
               className="quiet"
@@ -613,7 +634,10 @@ export function MarginCalculator({ id }: { id: string | null }) {
                   <div className="amount">
                     <span>R$</span> {decimal(result.price)}
                   </div>
-                  <p className="per">por serviço</p>
+                  <p className="per">
+                    por serviço · margem estimada de{" "}
+                    {decimal((result.profit / result.price) * 100)}%
+                  </p>
                   <div className="bar">
                     {parts.map(
                       ([label, val, color]) =>
@@ -666,13 +690,14 @@ export function MarginCalculator({ id }: { id: string | null }) {
             Somamos os custos do serviço e a parte dos custos mensais que cabe a
             ele, incluindo o DAS se você for MEI. Dividimos o total pela parcela
             do preço que sobra após reservar o lucro e os impostos percentuais.
-            Arredondamos o preço para cima até o centavo.
+            Arredondamos para cima e conferimos se o preço cobre os gastos
+            mensais e a margem após arredondar os impostos.
           </p>
           {!error && (
             <p>
               {money(result.direct + result.fixed + (mei ? result.tax : 0))} ÷
-              (100% − {text(margin)}% de lucro − {text(rate)}% de impostos) ={" "}
-              {money(result.price)}.
+              (100% − {text(margin)}% de lucro − {text(rate)}% de impostos).
+              Após os arredondamentos, o preço fica em {money(result.price)}.
             </p>
           )}
           <p>
@@ -688,7 +713,7 @@ export function MarginCalculator({ id }: { id: string | null }) {
           Suas simulações ficam neste navegador.
         </span>
       </div>
-      <ToolLinks />
+      <ToolLinks current="/calculadora/preco-de-venda" />
       <ManagementGuide
         example={
           !error && result.direct > 0

@@ -17,8 +17,14 @@ export default function FAQ() {
         Desse total, R$ 20,00 vão para impostos e R$ 80,00 ficam como lucro.
       </p>
       <p>
-        <Link to="/">Calcule o preço com seus próprios custos</Link> ou confira
-        a <Link to="/#formula">fórmula do preço sugerido</Link>.
+        <Link to="/calculadora/preco-de-venda">
+          Calcule o preço com seus próprios custos
+        </Link>{" "}
+        ou confira a{" "}
+        <Link to="/calculadora/preco-de-venda#formula">
+          fórmula do preço sugerido
+        </Link>
+        .
       </p>
       <h2 className="faq-heading">
         Perguntas frequentes sobre custos, impostos e lucro
@@ -35,7 +41,11 @@ export default function FAQ() {
         <p>
           Use o valor da sua guia no campo DAS mensal. Com R$ 86,05 e cinco
           serviços por mês, reservamos R$ 17,21 por serviço. Não inclua o DAS
-          novamente nos custos fixos.
+          novamente nos custos fixos.{" "}
+          <Link to="/calculadora/preco-de-venda-mei">
+            Calcule o preço de venda para MEI
+          </Link>
+          .
         </p>
         <a
           href="https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c3b2044c-ff97-432a-b33c-ecf2a3df6dc3"
@@ -69,7 +79,11 @@ export default function FAQ() {
           cobrar. Para receber R$ 4.000 em 100 horas faturáveis, use R$ 40 por
           hora. Em "Editar custos", selecione "Por hora" na mão de obra e
           informe o tempo do serviço. O lucro vem depois de remunerar seu
-          trabalho.
+          trabalho.{" "}
+          <Link to="/calculadora/valor-hora-freelancer">
+            Calcule o valor da hora freelancer
+          </Link>
+          .
         </p>
       </details>
       <details>
@@ -87,7 +101,9 @@ export default function FAQ() {
         <p>
           Com R$ 80 de custos e sem impostos, vender por R$ 100 deixa R$ 20 de
           lucro. Isso equivale a uma margem de 20% sobre a venda e a um
-          acréscimo de 25% sobre o custo.
+          acréscimo de 25% sobre o custo. Confira os dois valores na{" "}
+          <Link to="/">calculadora de margem de lucro</Link> e na{" "}
+          <Link to="/calculadora/markup">calculadora de markup</Link>.
         </p>
       </details>
       <details id="desconto">
@@ -95,7 +111,11 @@ export default function FAQ() {
         <p>
           Abra "Comparar com meu preço atual" e digite o valor que cobra. Se o
           preço sugerido for R$ 150 e você cobrar R$ 200, pode oferecer até 25%
-          de desconto sem ficar abaixo da margem desejada.
+          de desconto sem ficar abaixo da margem desejada.{" "}
+          <Link to="/calculadora/desconto-maximo">
+            Simule o desconto do cliente
+          </Link>
+          .
         </p>
       </details>
       <details>

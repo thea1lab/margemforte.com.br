@@ -19,7 +19,9 @@ if (
   (tools.some((tool) => tool.path === location.pathname) ||
     /^\/blog(\/|$)/.test(location.pathname) ||
     location.pathname === "/faq" ||
-    (location.pathname === "/" &&
+    ((location.pathname === "/" ||
+      location.pathname === "/calculadora/preco-de-venda") &&
+      !history.state?.usr?.draft &&
       !new URLSearchParams(location.search).has("id") &&
       !history.state?.usr?.blank))
 ) {

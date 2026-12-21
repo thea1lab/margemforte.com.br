@@ -106,7 +106,7 @@ export function calculateMargin(input: MarginInput): MarginResult {
 
 export function parseBR(value: string): number {
   const clean = value.trim().replace(/^R\$\s*/, "");
-  if (!clean) return 0;
+  if (!clean) return value.trim() ? NaN : 0;
   if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(clean))
     return Number(clean.replace(/\./g, "").replace(",", "."));
   return /^\d+(?:[.,]\d{0,2})?$/.test(clean)
@@ -118,6 +118,79 @@ const cents = (n: number) => Math.round((n + Number.EPSILON) * 100);
 // Percentages use hundredths of a point. Keep the pricing denominator positive.
 export function maxMargin(taxRate: number) {
   return Math.max(0, 9999 - cents(taxRate)) / 100;
+}
+
+// Work in centavos and hundredths of a percentage point. Large intermediate
+// products can exceed Number.MAX_SAFE_INTEGER even for valid prices.
+function charge(price: number, rate: number) {
+  return Number((BigInt(price) * BigInt(rate) + 5000n) / 10000n);
+}
+
+function sale(price: number, cost: number, rate: number) {
+  const tax = charge(price, rate);
+  const profit = price - cost - tax;
+  return {
+    tax: tax / 100,
+    profit: profit / 100,
+    margin: price ? (profit * 100) / price : 0,
+  };
+}
+
+export function saleMargin(
+  cost: number,
+  price: number,
+  rate: number
+):
+  | ({ error: null } & ReturnType<typeof sale>)
+  | { error: string; profit?: never; tax?: never; margin?: never } {
+  if (
+    ![cost, price, rate].every(
+      (n) =>
+        Number.isFinite(n) &&
+        n >= 0 &&
+        n <= 999999999 &&
+        Math.abs(n * 100 - cents(n)) < 0.0001
+    )
+  )
+    return {
+      error: "Use valores de zero a 999.999.999 com até duas casas decimais.",
+    } as const;
+  if (!cents(price))
+    return { error: "Informe um preço de venda maior que zero." } as const;
+  if (rate >= 100)
+    return { error: "Informe um percentual abaixo de 100%." } as const;
+  return {
+    error: null,
+    ...sale(cents(price), cents(cost), cents(rate)),
+  } as const;
+}
+
+// Cover both the monthly total and the rounded allocation shown per sale.
+// Rounding a tax UP can erase the fraction of a cent gained by rounding the
+// proposed price up, so check the profit again after rounding the tax.
+function targetPrice(
+  base: number,
+  direct: number,
+  monthly: number,
+  jobs: number,
+  rate: number,
+  margin: number
+) {
+  const count = BigInt(jobs);
+  const actual = BigInt(direct) * count + BigInt(monthly);
+  const shown = BigInt(base) * count;
+  const required = (actual > shown ? actual : shown) * 10000n;
+  const divisor = BigInt(10000 - rate - margin) * count;
+  let price = Number((required + divisor - 1n) / divisor);
+  while (
+    (BigInt(price) * BigInt(10000 - margin) -
+      BigInt(charge(price, rate)) * 10000n) *
+      count <
+    required
+  ) {
+    price++;
+  }
+  return price;
 }
 
 // Allocate monthly expenses once per job. Round the quote up to preserve the target.
@@ -163,12 +236,18 @@ export function quote({
     return {
       error: "Informe os custos para calcular o preço sugerido.",
     } as const;
-  const suggested = Math.ceil((base * 10000) / available);
-  const tax = allocated + Math.round((suggested * rate) / 10000);
+  const suggested = targetPrice(
+    base,
+    direct,
+    cents(fixedCostMonthly) + cents(das),
+    jobsPerMonth,
+    rate,
+    margin
+  );
+  const tax = allocated + charge(suggested, rate);
   const profit = suggested - direct - fixed - tax;
   const current = cents(serviceValue);
-  const currentTax = allocated + Math.round((current * rate) / 10000);
-  const currentProfit = current - direct - fixed - currentTax;
+  const comparison = sale(current, base, rate);
   return {
     error: null,
     price: suggested / 100,
@@ -178,9 +257,9 @@ export function quote({
     direct: direct / 100,
     tax: tax / 100,
     profit: profit / 100,
-    currentProfit: currentProfit / 100,
-    currentTax: currentTax / 100,
-    currentMargin: current ? (currentProfit / current) * 100 : 0,
+    currentProfit: comparison.profit,
+    currentTax: (allocated + cents(comparison.tax)) / 100,
+    currentMargin: comparison.margin,
     discount:
       current > suggested
         ? Math.floor(((current - suggested) * 10000) / current) / 100

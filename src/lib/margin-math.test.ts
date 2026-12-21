@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   maxMargin,
+  saleMargin,
   quote,
   parseBR,
   calculateMargin,
@@ -596,5 +597,71 @@ describe("maximum selectable profit margin", () => {
     expect(
       quote({ ...values, desiredMargin: limit + 0.01 }).error
     ).toBeTruthy();
+  });
+});
+
+describe("margin from an actual sale", () => {
+  it.each([
+    [80, 100, 0, 0, 20, 20],
+    [80, 100, 6, 6, 14, 14],
+    [120, 100, 2, 2, -22, -22],
+    [95, 100, 5, 5, 0, 0],
+    [0, 45, 0, 0, 45, 100],
+    [0.02, 0.05, 10, 0.01, 0.02, 40],
+    [0.1, 0.3, 0, 0, 0.2, 200 / 3],
+  ])(
+    "uses price as the denominator for cost %s price %s and tax %s",
+    (cost, price, rate, tax, profit, margin) => {
+      const result = saleMargin(cost, price, rate);
+      expect(result).toMatchObject({ error: null, tax, profit });
+      expect(result.margin).toBeCloseTo(margin, 8);
+    }
+  );
+  it.each([
+    [10, 0, 0],
+    [-1, 10, 0],
+    [1, 10, 100],
+    [1, 10, -1],
+    [1, NaN, 0],
+    [Infinity, 10, 0],
+    [1.001, 10, 0],
+  ])("rejects invalid values %s %s %s", (c, p, r) =>
+    expect(saleMargin(c, p, r).error).toBeTruthy()
+  );
+  it("covers cent rounding of sales taxes", () => {
+    const q = quote({
+      ...input({ variableCost: 10.07, taxRate: 6, desiredMargin: 20 }),
+      das: 0,
+    });
+    expect(q.price).toBe(13.62);
+    expect(saleMargin(10.07, q.price, 6).margin).toBeGreaterThanOrEqual(20);
+  });
+  it("recovers the whole monthly bill when a share rounds down", () => {
+    const q = quote({
+      ...input({
+        variableCost: 10,
+        fixedCostMonthly: 100,
+        jobsPerMonth: 3,
+        desiredMargin: 0,
+      }),
+      das: 0,
+    });
+    expect(q.price).toBe(43.34);
+  });
+  it("round trips target prices through both comparison tools", () => {
+    for (const cost of [0.01, 0.37, 10.07, 80, 1379.52])
+      for (const rate of [0, 6, 7.35, 17.5])
+        for (const desiredMargin of [0, 10, 20, 33.33, 70]) {
+          const data = {
+            ...input({ variableCost: cost, taxRate: rate, desiredMargin }),
+            das: 0,
+          };
+          const { price } = quote(data);
+          const result = saleMargin(cost, price, rate);
+          expect(result.margin).toBeGreaterThanOrEqual(desiredMargin - 1e-8);
+          expect(quote({ ...data, serviceValue: price }).currentMargin).toBe(
+            result.margin
+          );
+        }
   });
 });

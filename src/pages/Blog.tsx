@@ -130,7 +130,10 @@ export function Article({ post }: { post: Post }) {
             {post.steps.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <Link className="quiet" to={tool?.path ?? "/"}>
+            <Link
+              className="quiet"
+              to={tool?.path ?? "/calculadora/preco-de-venda"}
+            >
               {post.action} <ArrowRight />
             </Link>
             <p className="reference">

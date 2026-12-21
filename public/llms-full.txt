@@ -4,9 +4,15 @@
 
 ## Quando usar
 
-A ferramenta atende prestadores de serviço, profissionais autônomos, consultores, freelancers, artesãos e quem trabalha com confeitaria. Em "Editar custos", é possível escolher um modelo ou montar uma lista personalizada. Cada cálculo representa um serviço, produto ou encomenda. Use a mesma unidade ao contar as vendas do mês.
+A ferramenta atende prestadores de serviço, profissionais autônomos, consultores, freelancers, artesãos e quem trabalha com confeitaria. Na [calculadora de preço de venda](https://margemforte.com.br/calculadora/preco-de-venda), em "Editar custos", é possível escolher um modelo ou montar uma lista personalizada. Cada cálculo representa um serviço, produto ou encomenda. Use a mesma unidade ao contar as vendas do mês.
 
 A página inicial mostra um exemplo preenchido. Escolha "Limpar exemplo" para começar do zero. Os valores iniciais não são dados do visitante nem preços de mercado. A simulação interativa exige JavaScript. A calculadora não oferece uma API pública para enviar cálculos.
+
+## Margem de uma venda
+
+Na [calculadora de margem de lucro](https://margemforte.com.br/), informe o custo total e o preço de venda positivo. Se o custo já inclui impostos, deixe o percentual em branco. Um custo de zero deve ser informado explicitamente. Margem = (preço − custo − impostos) ÷ preço × 100. Margem negativa indica prejuízo. Com R$ 80 de custo e R$ 100 de venda, a margem é 20% e o acréscimo sobre o custo é 25%. Com 6% de imposto adicional, sobram R$ 14 e a margem cai para 14%.
+
+Para descobrir quanto cobrar, escolha "Calcular preço" e informe a margem desejada. O link "Detalhar custos e salvar orçamento" leva os valores ao orçamento. Ao separar os componentes do custo inicial, evite somá-los duas vezes.
 
 ## Calculadoras específicas
 
@@ -16,7 +22,7 @@ A página inicial mostra um exemplo preenchido. Escolha "Limpar exemplo" para co
 - [Markup](https://margemforte.com.br/calculadora/markup). Calcule o multiplicador e o acréscimo sobre o custo para atingir a margem desejada.
 - [Desconto máximo](https://margemforte.com.br/calculadora/desconto-maximo). Compare o desconto solicitado com o limite que preserva a margem mínima.
 
-Nas páginas específicas, altere os valores do exemplo ou use "Limpar". Para salvar simulações e exportar o histórico, use a [calculadora principal](https://margemforte.com.br/).
+Nas páginas específicas, altere os valores do exemplo ou use "Limpar". Para salvar simulações e exportar o histórico, use a [calculadora de preço de venda](https://margemforte.com.br/calculadora/preco-de-venda).
 
 ## Qual modelo escolher
 
@@ -44,7 +50,7 @@ A margem é a parcela do preço final que sobra depois dos custos e tributos. Pa
 
 1. Some os custos diretos de um serviço. Divida as despesas fixas mensais pela quantidade de serviços. Para MEI, divida também o DAS mensal por essa quantidade. Arredonde cada rateio ao centavo.
 2. Some os custos diretos, a parcela das despesas fixas e a parcela do DAS. Para MEI, use zero como alíquota percentual. Nos regimes percentuais, use zero como parcela do DAS.
-3. Preço sugerido = soma do passo 2 ÷ (1 − margem desejada − alíquota). A soma dos percentuais precisa ser menor que 100%. Arredonde o preço para cima até o próximo centavo, se necessário.
+3. Preço sugerido = soma do passo 2 ÷ (1 − margem desejada − alíquota). A soma dos percentuais precisa ser menor que 100%. Arredonde para cima ao centavo. A calculadora aumenta o preço centavo a centavo se necessário para manter a margem após arredondar o imposto e cobrir o total mensal mesmo quando o rateio é arredondado para baixo.
 4. Tributos por serviço = parcela do DAS ou preço × alíquota. Lucro estimado = preço − custos diretos − parcela das despesas fixas − tributos por serviço. O DAS entra uma única vez no resultado.
 5. Para comparar, refaça o cálculo do lucro usando o preço atual. Margem atual = lucro estimado ÷ preço atual × 100. Se o preço atual exceder o sugerido, o desconto máximo em percentual é (preço atual − preço sugerido) ÷ preço atual × 100, arredondado para baixo em duas casas. Abaixo do preço sugerido, já falta valor para atingir a meta.
 
@@ -79,7 +85,8 @@ A calculadora aceita duas casas decimais. O limite é 99,99% menos a alíquota p
 
 A estimativa depende dos valores informados. A ferramenta não determina o enquadramento tributário, não apura a alíquota efetiva e não emite guias. O percentual de 6% do exemplo não é universal. Confirme a tributação com o contador. O rateio igual pressupõe serviços semelhantes. O lucro estimado não garante que haverá saldo antes do recebimento.
 
-- [Fórmula na calculadora](https://margemforte.com.br/#formula)
+- [Fórmula da margem](https://margemforte.com.br/#formula)
+- [Fórmula do preço](https://margemforte.com.br/calculadora/preco-de-venda#formula)
 - [Dúvidas sobre impostos, custos e preços](https://margemforte.com.br/faq)
 - [Receita Federal, valores do MEI em 2026](https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c3b2044c-ff97-432a-b33c-ecf2a3df6dc3)
 - [Perguntas e respostas do Simples Nacional](https://www8.receita.fazenda.gov.br/simplesnacional/arquivos/manual/PerguntaoSN.pdf)
